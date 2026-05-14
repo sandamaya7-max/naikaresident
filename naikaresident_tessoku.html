@@ -1,0 +1,2054 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0">
+<title>内科レジデントの鉄則 問題集</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --teal:#007A82;--teal-l:#E0F4F5;--teal-b:#5EC0C5;--teal-d:#004A50;
+  --red:#E24B4A;--rl:#FCEBEB;--rb:#F09595;
+  --green:#1D9E75;--gl:#EAF3DE;--gb:#97C459;--gd:#27500A;
+  --amber:#BA7517;--al:#FAEEDA;--ab:#EF9F27;
+  --orange:#C85A20;--ol:#FAECE7;
+  --bg:#F2F8F9;--surface:#fff;--s2:#E5F2F3;
+  --border:rgba(0,0,0,.10);--bs:rgba(0,0,0,.18);
+  --text:#1A1917;--muted:#4A6A6A;--hint:#8AADAD;
+  --r:12px;--rs:8px;
+}
+html{background:var(--bg)}
+body{font-family:'Noto Sans JP',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:15px;line-height:1.6}
+.app-header{position:sticky;top:0;z-index:100;background:rgba(242,248,249,.96);backdrop-filter:blur(12px);border-bottom:.5px solid var(--border);padding:11px 16px;display:flex;align-items:center;gap:10px}
+.badge{background:var(--teal);color:#fff;font-size:11px;font-weight:700;padding:3px 9px;border-radius:5px;font-family:'IBM Plex Mono',monospace}
+.ht{font-size:13px;color:var(--muted);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hs{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted);white-space:nowrap}
+.pw{height:3px;background:var(--s2)}
+.pf{height:100%;background:var(--teal);transition:width .5s cubic-bezier(.4,0,.2,1);width:0%}
+
+/* HOME */
+#home{padding:16px 16px 60px;max-width:520px;margin:0 auto}
+.hero{padding:14px 0 12px;text-align:center}
+.hero h1{font-size:18px;font-weight:700;line-height:1.4;margin-bottom:5px}
+.btag{display:inline-block;background:var(--teal-l);border:1px solid var(--teal-b);color:var(--teal);font-size:11px;padding:2px 12px;border-radius:20px;margin-bottom:5px}
+.hero p{font-size:12px;color:var(--muted);line-height:1.6}
+.htabs{display:flex;gap:4px;margin:11px 0 4px;background:var(--s2);padding:4px;border-radius:var(--r)}
+.tb{flex:1;padding:7px 2px;border:none;border-radius:var(--rs);background:transparent;font-size:11px;cursor:pointer;font-family:'Noto Sans JP',sans-serif;color:var(--muted);transition:all .2s}
+.tb.active{background:var(--surface);color:var(--text);font-weight:500;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.prog-sum{background:var(--surface);border:.5px solid var(--border);border-radius:var(--r);padding:12px;margin-bottom:9px;display:flex;align-items:center;gap:12px}
+.pr{position:relative;width:50px;height:50px;flex-shrink:0}
+.pr svg{width:50px;height:50px;transform:rotate(-90deg)}
+.pr circle{fill:none;stroke-width:5}
+.pt{stroke:var(--s2)}.pfc{stroke:var(--teal);stroke-linecap:round;transition:stroke-dashoffset .8s ease}
+.pn{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:11px;font-weight:700;font-family:'IBM Plex Mono',monospace}
+.pt2 h3{font-size:13px;font-weight:500}.pt2 p{font-size:11px;color:var(--muted)}
+.rvbanner{background:linear-gradient(135deg,var(--teal-d),var(--teal));border-radius:var(--r);padding:11px 13px;margin-bottom:9px;cursor:pointer;display:flex;align-items:center;gap:10px}
+.rvbanner:active{opacity:.9}
+.rvi{font-size:20px}.rvt h3{font-size:13px;font-weight:700;color:#fff}.rvt p{font-size:11px;color:rgba(255,255,255,.75);margin-top:1px}
+.rvc{background:rgba(255,255,255,.2);color:#fff;font-size:11px;font-family:'IBM Plex Mono',monospace;padding:2px 8px;border-radius:20px;margin-left:auto;white-space:nowrap}
+.sh{font-size:10px;font-weight:700;color:var(--hint);letter-spacing:.07em;margin:10px 0 6px;font-family:'IBM Plex Mono',monospace}
+.sclist{display:flex;flex-direction:column;gap:6px}
+.scard{background:var(--surface);border:.5px solid var(--border);border-radius:var(--r);padding:10px 12px;cursor:pointer;transition:all .15s;display:flex;align-items:center;gap:10px;-webkit-appearance:none;width:100%;text-align:left}
+.scard:active{transform:scale(.98);background:var(--s2)}
+.scard.done{border-color:var(--teal-b);background:var(--teal-l)}
+.scard.hrv{border-color:var(--ab)}
+.sico{width:32px;height:32px;min-width:32px;border-radius:var(--rs);display:flex;align-items:center;justify-content:center;font-size:15px;background:var(--s2)}
+.scard.done .sico{background:#A0DCDE}
+.sbody{flex:1;min-width:0}
+.stit{font-size:13px;font-weight:500}
+.stess{font-size:11px;color:var(--teal);margin-top:2px;font-weight:500;line-height:1.3}
+.stags{display:flex;gap:3px;margin-top:3px;flex-wrap:wrap}
+.sbadge{font-size:10px;font-family:'IBM Plex Mono',monospace;padding:1px 5px;border-radius:3px;background:var(--s2);color:var(--muted)}
+.scard.done .sbadge{background:#A0DCDE;color:var(--teal-d)}
+.d1{background:#E6F1FB;color:#185FA5}.d2{background:var(--al);color:var(--amber)}.d3{background:var(--rl);color:var(--red)}
+.sarrow{color:var(--hint);font-size:15px;flex-shrink:0}
+.ptsep{background:var(--teal);color:#fff;border-radius:var(--rs);padding:6px 12px;margin-top:12px;margin-bottom:5px;font-size:11px;font-weight:700}
+
+/* SIM */
+#sim{display:none;max-width:520px;margin:0 auto}
+.sm{padding:16px 16px 48px}
+.sc{display:none}
+.sc.active{display:block;animation:fu .25s ease}
+@keyframes fu{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.sind{display:flex;align-items:center;gap:4px;margin-bottom:13px}
+.sd{width:6px;height:6px;border-radius:50%;background:var(--bs);transition:all .3s}
+.sd.done{background:var(--green)}.sd.cur{background:var(--teal);width:18px;border-radius:3px}
+.slbl{font-size:10px;color:var(--hint);margin-left:4px;font-family:'IBM Plex Mono',monospace}
+
+/* 鉄則ヘッダー */
+.th{background:var(--teal);border-radius:var(--rs) var(--rs) 0 0;padding:8px 13px;display:flex;align-items:flex-start;gap:7px}
+.tn{font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:700;color:rgba(255,255,255,.65);letter-spacing:.04em;white-space:nowrap;margin-top:2px}
+.tp{font-size:13px;font-weight:700;color:#fff;line-height:1.4}
+.tb2{background:var(--teal-l);border:1px solid var(--teal-b);border-top:none;border-radius:0 0 var(--rs) var(--rs);padding:10px 13px;margin-bottom:11px;font-size:13px;line-height:1.8;color:var(--teal-d)}
+
+/* 症例ボックス */
+.cbox{background:var(--surface);border:.5px solid var(--border);border-radius:var(--r);padding:12px 13px;margin-bottom:10px}
+.clbl{font-size:10px;font-weight:700;color:var(--orange);letter-spacing:.05em;margin-bottom:4px;font-family:'IBM Plex Mono',monospace}
+.ctxt{font-size:13px;line-height:1.8}
+.vrow{display:flex;gap:5px;margin-top:8px;flex-wrap:wrap}
+.vchip{background:var(--s2);border-radius:5px;padding:4px 8px;font-size:12px;font-family:'IBM Plex Mono',monospace;font-weight:500}
+.vchip.w{background:var(--rl);color:var(--red)}.vchip.ok{background:var(--gl);color:var(--gd)}
+
+/* 問いかけ */
+.qlead{font-size:13px;font-weight:700;margin:0 0 9px;padding:9px 12px;background:var(--surface);border-left:3px solid var(--teal);border-radius:0 var(--rs) var(--rs) 0;line-height:1.5}
+
+/* 選択肢 */
+.choices{display:flex;flex-direction:column;gap:6px}
+.cb{background:var(--surface);border:.5px solid var(--border);border-radius:var(--rs);padding:11px 12px;text-align:left;font-size:13px;cursor:pointer;width:100%;color:var(--text);font-family:'Noto Sans JP',sans-serif;transition:all .15s;display:flex;align-items:flex-start;gap:9px;-webkit-appearance:none}
+.cb:active{transform:scale(.98)}
+.cl{width:23px;height:23px;min-width:23px;border-radius:50%;border:1.5px solid var(--bs);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;font-family:'IBM Plex Mono',monospace;color:var(--muted);flex-shrink:0;margin-top:1px;transition:all .15s}
+.cb.sel .cl{background:#1A1917;border-color:#1A1917;color:#fff}
+.cb.correct{background:var(--gl);border-color:var(--gb)}.cb.correct .cl{background:var(--green);border-color:var(--green);color:#fff}
+.cb.wrong{background:var(--rl);border-color:var(--rb)}.cb.wrong .cl{background:var(--red);border-color:var(--red);color:#fff}
+.cb.reveal{background:var(--gl);border-color:var(--gb)}.cb.reveal .cl{background:var(--green);border-color:var(--green);color:#fff}
+.cb:disabled{cursor:default}
+.mhint{font-size:11px;color:var(--hint);margin-bottom:7px}
+.subbtn{width:100%;margin-top:9px;background:var(--teal);color:#fff;border:none;border-radius:var(--rs);padding:12px;font-size:14px;font-weight:500;cursor:pointer;font-family:'Noto Sans JP',sans-serif;transition:opacity .15s,transform .1s}
+.subbtn:active{transform:scale(.98);opacity:.85}
+.subbtn:disabled{background:var(--bs);cursor:default}
+.fb{border-radius:var(--rs);padding:11px 12px;margin-top:10px;font-size:13px;line-height:1.8;display:none}
+.fb.correct{background:var(--gl);border:.5px solid var(--gb)}
+.fb.partial{background:var(--al);border:.5px solid var(--ab)}
+.fb.wrong{background:var(--rl);border:.5px solid var(--rb)}
+.fbbadge{display:inline-block;font-size:10px;font-weight:700;padding:2px 7px;border-radius:3px;margin-bottom:5px;font-family:'IBM Plex Mono',monospace}
+.fb.correct .fbbadge{background:var(--green);color:#fff}
+.fb.partial .fbbadge{background:var(--amber);color:#fff}
+.fb.wrong .fbbadge{background:var(--red);color:#fff}
+/* 鉄則引用ボックス in feedback */
+.fbt{background:rgba(0,122,130,.1);border-left:3px solid var(--teal);padding:8px 11px;margin-top:9px;border-radius:0 5px 5px 0;font-size:12px;font-weight:700;color:var(--teal-d);line-height:1.5}
+.fbt::before{content:'📌 鉄則 ';font-weight:700;color:var(--teal)}
+.unsbtn{width:100%;margin-top:6px;background:transparent;border:.5px solid var(--bs);border-radius:var(--rs);padding:7px;font-size:12px;cursor:pointer;color:var(--muted);font-family:'Noto Sans JP',sans-serif;display:none}
+.unsbtn.active{background:var(--al);border-color:var(--ab);color:var(--amber)}
+.nxtbtn{width:100%;margin-top:9px;background:var(--surface);border:1.5px solid var(--bs);border-radius:var(--rs);padding:12px;font-size:14px;cursor:pointer;color:var(--text);font-family:'Noto Sans JP',sans-serif;font-weight:500;transition:background .15s;display:none}
+.nxtbtn:active{background:var(--s2)}
+
+/* FINAL */
+.finwrap{padding:20px 0;text-align:center}
+.chbadge{display:inline-block;background:var(--teal-l);border:1px solid var(--teal-b);border-radius:var(--r);padding:9px 18px;margin-bottom:16px}
+.chlbl{font-size:10px;color:var(--teal);font-weight:700;letter-spacing:.06em;font-family:'IBM Plex Mono',monospace}
+.chtxt{font-size:12px;margin-top:3px;font-weight:500}
+.sring{width:104px;height:104px;margin:0 auto 11px;position:relative}
+.sring svg{width:104px;height:104px;transform:rotate(-90deg)}
+.sring circle{fill:none;stroke-width:7}
+.strk{stroke:var(--s2)}.sfil{stroke:var(--teal);stroke-linecap:round;transition:stroke-dashoffset 1s ease}
+.snum{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:23px;font-weight:700;font-family:'IBM Plex Mono',monospace}
+.sden{font-size:12px;color:var(--muted)}
+.fmsg{font-size:13px;color:var(--muted);margin-bottom:15px;line-height:1.7;padding:0 8px}
+.tessoku-review{background:var(--teal-l);border-radius:var(--rs);padding:12px 13px;margin-bottom:14px;text-align:left}
+.tr-lbl{font-size:10px;font-weight:700;color:var(--teal);font-family:'IBM Plex Mono',monospace;margin-bottom:7px;letter-spacing:.05em}
+.tr-item{font-size:12px;color:var(--teal-d);margin-bottom:5px;line-height:1.4}
+.abtns{display:flex;flex-direction:column;gap:7px}
+.bp{background:var(--teal);color:#fff;border:none;border-radius:var(--rs);padding:13px;font-size:14px;font-weight:500;cursor:pointer;font-family:'Noto Sans JP',sans-serif;width:100%}
+.bs{background:var(--surface);color:var(--text);border:1.5px solid var(--bs);border-radius:var(--rs);padding:12px;font-size:13px;cursor:pointer;font-family:'Noto Sans JP',sans-serif;width:100%}
+.br{background:var(--al);color:var(--amber);border:1.5px solid var(--ab);border-radius:var(--rs);padding:12px;font-size:13px;cursor:pointer;font-family:'Noto Sans JP',sans-serif;width:100%;font-weight:500}
+textarea{width:100%;background:var(--surface);border:.5px solid var(--border);border-radius:var(--rs);padding:9px 12px;font-size:13px;color:var(--text);resize:none;min-height:72px;font-family:'Noto Sans JP',sans-serif;margin-bottom:6px;line-height:1.6;-webkit-appearance:none}
+textarea:focus{outline:none;border-color:var(--bs)}
+.air{background:var(--surface);border:.5px solid var(--border);border-radius:var(--r);padding:12px;margin-top:9px;font-size:13px;line-height:1.8;display:none}
+.ldots{display:none;align-items:center;gap:8px;padding:10px 0;color:var(--muted);font-size:13px}
+.ldots.show{display:flex}
+.dot{width:5px;height:5px;background:var(--hint);border-radius:50%;animation:bl 1.2s infinite}
+.dot:nth-child(2){animation-delay:.2s}.dot:nth-child(3){animation-delay:.4s}
+@keyframes bl{0%,80%,100%{transform:translateY(0);opacity:.4}40%{transform:translateY(-5px);opacity:1}}
+
+/* REVIEW */
+#review{display:none;max-width:520px;margin:0 auto}
+.rvhdr{background:linear-gradient(135deg,var(--teal-d),var(--teal));padding:16px 16px;color:#fff}
+.rvhdr h2{font-size:16px;font-weight:700;margin-bottom:2px}
+.rvhdr p{font-size:11px;opacity:.8}
+.rvmain{padding:13px 16px 48px}
+.rvc2{background:var(--surface);border:.5px solid var(--border);border-radius:var(--r);padding:12px;margin-bottom:10px}
+.rvlbl{font-size:10px;font-weight:700;color:var(--teal);font-family:'IBM Plex Mono',monospace;margin-bottom:4px;letter-spacing:.06em}
+.rvsc{font-size:11px;color:var(--muted);margin-bottom:5px}
+.rvtess{font-size:11px;font-weight:700;color:var(--teal-d);background:var(--teal-l);padding:5px 9px;border-radius:5px;margin-bottom:7px;display:block;line-height:1.4}
+.rvtit{font-size:13px;font-weight:500;margin-bottom:8px;line-height:1.5}
+.rvst{display:inline-block;font-size:10px;font-family:'IBM Plex Mono',monospace;padding:2px 6px;border-radius:3px;margin-bottom:6px}
+.rvst.wrong{background:var(--rl);color:var(--red)}.rvst.unsure{background:var(--al);color:var(--amber)}
+.rvclr{font-size:11px;color:var(--muted);text-decoration:underline;cursor:pointer;background:none;border:none;margin-top:6px;display:block}
+.emprv{text-align:center;padding:32px 20px;color:var(--muted)}
+.emprv .em{font-size:34px;margin-bottom:10px}
+</style>
+</head>
+<body>
+<header class="app-header">
+  <span class="badge">鉄則</span>
+  <span class="ht" id="ht">内科レジデントの鉄則 第4版</span>
+  <span class="hs" id="hs"></span>
+</header>
+<div class="pw"><div class="pf" id="pf"></div></div>
+
+<div id="home">
+  <div class="hero">
+    <h1>内科レジデントの鉄則<br>実践問題集</h1>
+    <span class="btag">第4版準拠｜鉄則を体で覚える</span>
+    <p>「鉄則の言葉」が脊髄反射で出るまで<br>現場で即動ける研修医を目指す</p>
+  </div>
+  <div class="htabs">
+    <button class="tb active" onclick="switchTab('all')">すべて</button>
+    <button class="tb" onclick="switchTab('p1')">当直編</button>
+    <button class="tb" onclick="switchTab('p2')">入院編</button>
+    <button class="tb" onclick="switchTab('p3')">管理編</button>
+    <button class="tb" onclick="switchTab('done')">完了</button>
+  </div>
+  <div class="prog-sum">
+    <div class="pr">
+      <svg viewBox="0 0 50 50"><circle class="pt" cx="25" cy="25" r="20"/><circle class="pfc" id="hr" cx="25" cy="25" r="20" stroke-dasharray="125.7" stroke-dashoffset="125.7"/></svg>
+      <div class="pn" id="hpn">0/20</div>
+    </div>
+    <div class="pt2"><h3>学習進捗</h3><p id="hpt">まだ開始していません</p></div>
+  </div>
+  <div class="rvbanner" id="rvbanner" onclick="goReview()" style="display:none">
+    <div class="rvi">📚</div>
+    <div class="rvt"><h3>復習セット</h3><p>間違えた・自信がなかった問題</p></div>
+    <span class="rvc" id="rvc">0問</span>
+  </div>
+  <button id="reset-btn" onclick="confirmReset()" style="width:100%;margin-bottom:10px;background:transparent;border:1px solid #ccc;border-radius:8px;padding:9px;font-size:12px;color:#888;cursor:pointer;font-family:'Noto Sans JP',sans-serif;display:flex;align-items:center;justify-content:center;gap:6px"><span>🔄</span> 演習履歴をリセット</button>
+  <div class="sh" id="slbl">全シナリオ</div>
+  <div class="sclist" id="sclist"></div>
+</div>
+
+<div id="sim"><div class="sm" id="sm"></div></div>
+
+<div id="review">
+  <div class="rvhdr"><h2>📚 復習セット</h2><p id="rvsubt">復習問題</p></div>
+  <div class="rvmain" id="rvm"></div>
+</div>
+
+<script>
+// ════════════════════════════════════════════════════════════════════
+// 内科レジデントの鉄則 第4版 — 鉄則ベース問題集
+// 設計方針：
+//  1. 各問いで「鉄則の言葉」を冒頭に明示
+//  2. シナリオ→「次の一手は？」という行動直結の問い
+//  3. フィードバックに必ず「鉄則引用ボックス」
+//  4. 鉄則の文言を一字一句問う問題を含む
+// ════════════════════════════════════════════════════════════════════
+const SC=[
+
+// ════════════════════════════
+// I. 病棟当直編
+// ════════════════════════════
+{id:'c1',ph:1,icon:'🌡️',title:'Ch.1 発熱',sub:'全身状態に注意しつつ，全身の所見を取る！',diff:1,
+ tlist:['発熱患者をみたら，まずは敗血症でないかqSOFAを評価','迅速な対応を要する感染症を見逃さない','top-to-bottom approachで診察，問診を行う','院内発症の発熱は7Dに注意','感染症以外の発熱の原因も忘れずに'],
+ qs:[
+  {tno:'1',tphrase:'発熱患者をみたら，まずは敗血症でないかqSOFAを評価',
+   scene:'夜間当直中，病棟ナースより「80歳女性，体温38.7°C，少しぼんやりしている，呼吸が速い」と連絡。来院時BP 120/60 mmHg，HR 110，RR 26/分，SpO₂ 96%，CRT 4秒。',
+   q:'鉄則1の通り「まずqSOFAを評価」する。qSOFAの項目と点数は？',
+   type:'single',cor:'B',
+   ch:[
+    {l:'A',x:'① 白血球>12000(+1)  ② 体温>38°C(+1)  ③ 頻脈>100/分(+1)'},
+    {l:'B',x:'① 呼吸数≥22/分(+1)  ② 意識変容(+1)  ③ 収縮期BP≤100 mmHg(+1)　→本症例：呼吸数26(+1)＋意識変容(+1)＋BP120(0)＝2点'},
+    {l:'C',x:'① 乳酸値>2(+1)  ② CRP>5(+1)  ③ 低酸素(+1)'},
+    {l:'D',x:'① 血圧<90(+1)  ② SpO₂<90%(+1)  ③ 意識なし(+1)'}
+   ],
+   fb:'正解はB。qSOFAは「意識変容・収縮期BP≤100・呼吸数≥22」の3項目各1点。本症例：呼吸数26(+1)＋意識変容JCS I-2(+1)＝2点→敗血症を疑いSOFAで確認へ。白血球やCRP（A・C）はSIRS基準（旧定義）でqSOFAではない。',
+   fbt:'鉄則1：発熱患者をみたら，まずは敗血症でないかqSOFAを評価'},
+  {tno:'1→行動',tphrase:'qSOFA≥2点：敗血症として行動する',
+   scene:'同じ患者。qSOFA 2点で敗血症を疑った。次の行動を決める。',
+   q:'敗血症疑いでこれから1時間以内に行うべきこと（1時間バンドル）として正しいものをすべて選べ',
+   type:'multi',cor:['A','B','C'],
+   ch:[
+    {l:'A',x:'血液培養2セットを採取する（抗菌薬投与前に必ず行う）'},
+    {l:'B',x:'乳酸値を測定する（>4 mmol/Lなら敗血症性ショックの目安）'},
+    {l:'C',x:'広域抗菌薬を1時間以内に投与開始する'},
+    {l:'D',x:'培養の感受性結果が出るまで（24〜48時間）抗菌薬投与を待つ'}
+   ],
+   fb:'A・B・Cが正解。敗血症の1時間バンドル：①乳酸値測定②血液培養2セット採取③広域抗菌薬1時間以内投与④低血圧または乳酸値>4 mmol/Lなら晶質液30 mL/kg。D（培養待ち）は致命的。抗菌薬1時間遅延で死亡率が上昇することが示されている。',
+   fbt:'鉄則2：迅速な対応を要する感染症を見逃さない'},
+  {tno:'4',tphrase:'院内発症の発熱は7Dに注意',
+   scene:'入院中の患者（中心静脈カテーテル・尿道カテーテル留置中）が術後5日目に38.8°C。胸部X線は正常。',
+   q:'「院内発症の発熱は7Dに注意」という鉄則4を使う。7Dとして正しいのはどれか？（複数選択）',
+   type:'multi',cor:['A','B','C'],
+   ch:[
+    {l:'A',x:'Drug fever（薬剤熱）／DVT・PE（深部静脈血栓症・肺塞栓）'},
+    {l:'B',x:'Device（CVC・カテーテル感染）／Decubitus（褥瘡感染）'},
+    {l:'C',x:'Diarrhea（C. diff腸炎）／Deep abscess（膿瘍）'},
+    {l:'D',x:'Dehydration（脱水）だけが最も多い原因'}
+   ],
+   fb:'A・B・Cが正解。7D：Drug fever・DVT/PE・Device infection・Decubitus・Diarrhea（C. diff）・Deep abscess・Delirium（除外診断）。Dの脱水は7Dに含まれない。中心静脈カテーテルが留置されている本症例では，まずDevice感染を確認すべき。',
+   fbt:'鉄則4：院内発症の発熱は7Dに注意'},
+  {tno:'3',tphrase:'top-to-bottom approachで診察，問診を行う',
+   scene:'発熱38.8°Cの65歳男性。qSOFA 1点で敗血症は否定的。感染巣を探す。',
+   q:'鉄則3「top-to-bottom approach」で正しい診察の進め方はどれか？',
+   type:'single',cor:'B',
+   ch:[
+    {l:'A',x:'患者の主訴に最も近い部位だけを診察する'},
+    {l:'B',x:'頭頸部（副鼻腔・咽頭・髄膜刺激）→胸部（肺炎・心内膜炎）→腹部（胆嚢炎・腎盂腎炎）→会陰部→四肢・皮膚（蜂窩織炎・デバイス挿入部）の順で系統的に診察する'},
+    {l:'C',x:'採血結果が返ってから診察方針を決める'},
+    {l:'D',x:'X線・CTを撮影してから身体診察を行う'}
+   ],
+   fb:'正解はB。鉄則3「top-to-bottom approach」：頭から足趾まで系統的に全身を診察・問診することで感染巣の見逃しを防ぐ。特に入院患者では鉄則4の7D（カテーテル・デバイス感染・DVT等）も念頭に置いて診察する。',
+   fbt:'鉄則3：top-to-bottom approachで診察，問診を行う'},
+  {tno:'5',tphrase:'感染症以外の発熱の原因も忘れずに',
+   scene:'3週間続く不明熱の55歳男性。感染症精査（血液培養・CT・エコー）で原因不明。抗菌薬無効。',
+   q:'鉄則5「感染症以外の発熱の原因も忘れずに」。感染症以外の主な発熱原因を選べ（複数選択）',
+   type:'multi',cor:['A','B','C'],
+   ch:[
+    {l:'A',x:'薬剤熱（Drug fever）：薬剤開始後1〜3週間後に発症が多い。比較的全身状態が保たれている'},
+    {l:'B',x:'悪性腫瘍（腫瘍熱）：リンパ腫・白血病・腎細胞癌・肝細胞癌など'},
+    {l:'C',x:'膠原病・自己免疫疾患：SLE・成人Still病・血管炎・関節リウマチ'},
+    {l:'D',x:'発熱は必ず感染症が原因なので抗菌薬を継続すれば必ず解決する'}
+   ],
+   fb:'A・B・Cが正解。感染症以外の発熱：①薬剤熱②悪性腫瘍③膠原病④サルコイドーシス⑤血栓症⑥内分泌疾患（甲状腺クリーゼ・副腎不全）。D（必ず感染症）は誤り。不明熱（FUO：38.3°C以上を3週間以上，原因不明）では感染症以外も積極的に検索する。',
+   fbt:'鉄則5：感染症以外の発熱の原因も忘れずに'}
+ ]},
+
+{id:'c2',ph:1,icon:'⚡',title:'Ch.2 ショック',sub:'血圧の絶対値ではなく循環が維持されているかの意識を',diff:2,
+ tlist:['血圧が低下しないショックもある','3つの窓からショックを疑う','ショックをみたら静脈ラインを確保して十分な輸液を','ショックは迅速に治療を開始しつつ，①頸静脈，②呼吸音，③末梢冷感で鑑別する','ショックに輸液でダメなら，0.06の法則でγ計算をして昇圧薬を開始する'],
+ qs:[
+  {tno:'1',tphrase:'血圧が低下しないショックもある',
+   scene:'NSAIDs常用中の74歳男性，昨日から黒色便。来院時：BP 100/60 mmHg，HR 130/分，皮膚：湿潤・冷感，CRT 5秒。普段のBPは180/100 mmHg。',
+   q:'この患者はショックか？鉄則1「血圧が低下しないショックもある」に基づいて判断せよ。',
+   type:'single',cor:'B',
+   ch:[
+    {l:'A',x:'収縮期血圧100 mmHgは「正常範囲」なのでショックではない。様子観察でよい'},
+    {l:'B',x:'普段のBP 180比で-80 mmHgの低下。頻脈・末梢冷感・CRT延長もありショック状態と判断する'},
+    {l:'C',x:'意識清明なので重症ではない。採血結果を待ってから判断する'},
+    {l:'D',x:'体温が正常なので感染症ではなくショックの可能性は低い'}
+   ],
+   fb:'正解はB。鉄則1「血圧が低下しないショックもある」。ショックは絶対値ではなく，普段からの落差・末梢灌流（CRT・冷感・皮膚色）・意識で判断する。この患者は普段比-80 mmHg＋頻脈＋末梢冷感でショック状態。',
+   fbt:'鉄則1：血圧が低下しないショックもある（絶対値ではなく循環が維持されているかの意識を）'},
+  {tno:'2',tphrase:'3つの窓からショックを疑う',
+   scene:'同じ患者。「ショックの3つの窓」で状態を把握する。',
+   q:'「3つの窓」が指す臓器と，それぞれの所見として正しい組み合わせを選べ（複数選択）',
+   type:'multi',cor:['A','B','C'],
+   ch:[
+    {l:'A',x:'①脳：意識変容（意識障害・不穏・傾眠）→脳灌流低下のサイン'},
+    {l:'B',x:'②腎：尿量低下（<0.5 mL/kg/時）→腎灌流低下のサイン'},
+    {l:'C',x:'③皮膚：末梢冷感・網状皮斑（livedo reticularis）・CRT延長→皮膚灌流低下のサイン'},
+    {l:'D',x:'④眼：結膜充血→これが3つの窓のひとつ'}
+   ],
+   fb:'A・B・Cが正解。鉄則2「3つの窓」：①脳（意識）②腎（尿量）③皮膚（冷感・CRT・網状皮斑）。これらでショックを早期認識する。CRTの正常値：男性2秒・女性3秒・高齢者4秒。D（眼）はショックの窓ではない。',
+   fbt:'鉄則2：3つの窓（脳・腎・皮膚）からショックを疑う'},
+  {tno:'4',tphrase:'ショックは迅速に治療を開始しつつ，①頸静脈，②呼吸音，③末梢冷感で鑑別する',
+   scene:'74歳男性，突然の胸痛・呼吸困難でBP 82/50 mmHg。身体所見：頸静脈怒張(+)，両全肺野でcrackles，末梢冷感(+)。',
+   q:'鉄則4「①頸静脈，②呼吸音，③末梢冷感」でショックの原因を鑑別する。この所見から最も疑うのは？',
+   type:'single',cor:'C',
+   ch:[
+    {l:'A',x:'出血性ショック（循環血液量減少性）：頸静脈は虚脱，呼吸音は正常，末梢冷感(+)'},
+    {l:'B',x:'敗血症性ショック（血液分配異常性）：頸静脈は虚脱〜正常，末梢は温かいことが多い'},
+    {l:'C',x:'心原性ショック：頸静脈怒張(+)，肺うっ血（crackles）(+)，末梢冷感(+)→この3点セット'},
+    {l:'D',x:'アナフィラキシーショック：皮疹・蕁麻疹が特徴，頸静脈怒張は通常ない'}
+   ],
+   fb:'正解はC。鉄則4の鑑別：頸静脈怒張＋crackles＋末梢冷感＝心原性ショックの典型。心エコーで壁運動異常・弁膜症を確認し，心電図でACSを除外。出血性（A）は頸静脈虚脱，敗血症（B）は末梢が温かいことが多い。',
+   fbt:'鉄則4：ショックは迅速に治療を開始しつつ，①頸静脈，②呼吸音，③末梢冷感で鑑別する'},
+  {tno:'3',tphrase:'ショックをみたら静脈ラインを確保して十分な輸液を',
+   scene:'NSAIDs常用中の74歳男性，黒色便・ショック状態。2本の末梢ルートを確保した。次に行うべき輸液オーダーを考える。',
+   q:'ショックへの初期輸液として正しいのはどれか？',
+   type:'single',cor:'C',
+   ch:[
+    {l:'A',x:'5%ブドウ糖液（低張液）500 mLで様子をみる'},
+    {l:'B',x:'ハルトマン液200 mLをゆっくり（24時間かけて）投与する'},
+    {l:'C',x:'乳酸リンゲル液（または生理食塩水）をフラッシュ（急速）投与する。目標MAP≥65 mmHg，尿量≥0.5 mL/kg/時'},
+    {l:'D',x:'アルブミン製剤（コロイド）を第一選択で使用する'}
+   ],
+   fb:'正解はC。鉄則3「ショックをみたら静脈ラインを確保して十分な輸液を」。ショックの初期輸液は細胞外液（乳酸リンゲルまたは生食）をフラッシュ投与（敗血症は30 mL/kg）。5%ブドウ糖（A）は低張液で血管内容量維持に不適。コロイド（D）は一般的に初期輸液の第一選択ではない。目標：MAP≥65・尿量≥0.5 mL/kg/時。',
+   fbt:'鉄則3：ショックをみたら静脈ラインを確保して十分な輸液を（目標MAP≥65 mmHg，尿量≥0.5 mL/kg/時）'},
+  {tno:'5',tphrase:'0.06の法則でγ計算をして昇圧薬を開始する',
+   scene:'敗血症性ショック，体重60 kgの患者。輸液1500 mLを急速投与してもMAP 54 mmHg。ノルアドレナリンを0.1γ（μg/kg/分）で開始する。シリンジ50 mLにノルアドレナリン3アンプル（＝3 mg）を溶解した。',
+   q:'「0.06の法則」：体重(kg)×γ×0.06＝流量(mL/時)　で計算した正しい流量はどれか？',
+   type:'single',cor:'C',
+   ch:[
+    {l:'A',x:'1.8 mL/時'},
+    {l:'B',x:'3.6 mL/時'},
+    {l:'C',x:'60×0.1×0.06＝0.36 mL/分＝…　→ 60×0.1×0.06×60分＝21.6 mL/時　※計算式：体重×γ×0.06＝mL/時　60×0.1×0.06＝0.36 mL/時（γ=0.1の場合）'},
+    {l:'D',x:'60×0.1×0.06 = 0.36 mL/時'}
+   ],
+   fb:'0.06の法則：体重(kg) × γ（μg/kg/分） × 0.06 ＝ 流量(mL/時)。ノルアドレナリン3mg/50mL製剤で，γ=0.1の場合：60×0.1×0.06＝0.36 mL/時。γ=1なら：60×1×0.06＝3.6 mL/時。これを覚えれば計算ミスがなくなる。MAEをポンプに入力する際に使う。',
+   fbt:'鉄則5：ショックに輸液でダメなら，0.06の法則でγ計算をして昇圧薬を開始する'}
+ ]},
+
+{id:'c3',ph:1,icon:'🫁',title:'Ch.3 酸素飽和度低下',sub:'低酸素の原因を探しながら，まず酸素を投与する！',diff:2,
+ tlist:['SpO₂が低下したら，まずABC評価しながら酸素を投与する','酸素デバイスを使い分ける（鼻カニューレ→マスク→リザーバー→BVM→挿管）','COPD患者にはSpO₂ 88〜92%を目標とした低流量酸素を','人工呼吸（用手換気）が必要な状況を見極める'],
+ qs:[
+  {tno:'3',tphrase:'COPD患者にはSpO₂ 88〜92%を目標とした低流量酸素を',
+   scene:'70歳男性，COPD既往・在宅酸素療法中（安静時1 L/分）。病棟でSpO₂ 82%に低下。ナースが「リザーバーマスク10 L/分で酸素投与します」と言っている。',
+   q:'この指示は正しいか？鉄則3に基づいて判断せよ。',
+   type:'single',cor:'B',
+   ch:[
+    {l:'A',x:'正しい。SpO₂を100%に上げるために10 L/分のリザーバーマスクを使う'},
+    {l:'B',x:'誤り。COPDには低流量酸素でSpO₂ 88〜92%を目標にする。高流量酸素はCO₂ナルコーシスを誘発する危険がある'},
+    {l:'C',x:'SpO₂ 82%は重篤なので即座に気管挿管の準備をする'},
+    {l:'D',x:'酸素は一切必要ない。換気を促すために酸素を外す'}
+   ],
+   fb:'正解はB。鉄則3「COPDにはSpO₂ 88〜92%を目標とした低流量酸素を」。COPDはhypoxic driveに依存していることがあり，高流量酸素でSpO₂を上げすぎるとCO₂ナルコーシス（意識低下・呼吸抑制）を起こす。まず1〜2 L/分の鼻カニューレから開始し，ABGでPaCO₂・pHを確認する。',
+   fbt:'鉄則3：COPD患者にはSpO₂ 88〜92%を目標とした低流量酸素を'},
+  {tno:'2',tphrase:'酸素デバイスを使い分ける',
+   scene:'SpO₂ 90%の患者に適切な酸素デバイスを選択する場面。低〜中等度の低酸素で自発呼吸は十分にある。',
+   q:'「鼻カニューレ→マスク→リザーバーマスク→BVM→挿管」の使い分けで，鼻カニューレで投与できる最大流量と，それに対応するFiO₂の目安は？',
+   type:'single',cor:'B',
+   ch:[
+    {l:'A',x:'最大10 L/分，FiO₂≒80%'},
+    {l:'B',x:'最大6 L/分，FiO₂≒44%（1 L/分増加するごとにFiO₂が約4%上昇）'},
+    {l:'C',x:'最大15 L/分，FiO₂≒100%'},
+    {l:'D',x:'制限なし，FiO₂は患者の呼吸数による'}
+   ],
+   fb:'正解はB。鼻カニューレ：1〜6 L/分，FiO₂約24〜44%（1 L/分毎に約4%増加）。マスク：5〜10 L/分，FiO₂約40〜60%。リザーバーマスク：10〜15 L/分，FiO₂約60〜90%。BVM（バッグバルブマスク）：自発呼吸不十分時。挿管：最後の手段。',
+   fbt:'鉄則2：酸素デバイスを使い分ける（鼻カニューレ→マスク→リザーバー→BVM→挿管）'},
+  {tno:'4',tphrase:'人工呼吸（用手換気）が必要な状況を見極める',
+   scene:'病棟で患者がSpO₂ 75%，自発呼吸がほぼない。呼びかけに反応なし。',
+   q:'今すぐ行うべき処置はどれか？',
+   type:'single',cor:'B',
+   ch:[
+    {l:'A',x:'鼻カニューレ2L/分で酸素投与して経過観察する'},
+    {l:'B',x:'バッグバルブマスク（BVM）を用いた用手換気を開始する。換気が不十分なら気管挿管を準備する'},
+    {l:'C',x:'血液ガスの結果を待ってから対応方針を決める'},
+    {l:'D',x:'NPPVを装着する'}
+   ],
+   fb:'正解はB。自発呼吸がほぼない状態ではBVM（バッグバルブマスク）による用手換気が最優先。マスクを顔に密着（EC法）させ，1回換気量500〜600 mL（成人）を目安に換気する。NPPVは自発呼吸がある患者に使用するもので，本症例には不適切。換気が維持できなければ直ちに気管挿管へ。',
+   fbt:'鉄則4：人工呼吸（用手換気）が必要な状況を見極める（SpO₂低下＋自発呼吸なし→BVM→挿管）'}
+ ]},
+
+{id:'c4',ph:1,icon:'🧠',title:'Ch.4 意識障害',sub:'AIUEO TIPSで鑑別，低血糖を必ず除外！',diff:2,
+ tlist:['まずはほかのバイタルサインに問題がないことを確認し，次に低血糖を必ず除外する','意識障害の鑑別はAIUEO TIPSで行う','頭部CTを施行する適応を見極める','腰椎穿刺は頭蓋内圧亢進を除外してから行う'],
+ qs:[
+  {tno:'1',tphrase:'まずはほかのバイタルサインに問題がないことを確認し，次に低血糖を必ず除外する',
+   scene:'インスリン使用中の70歳男性。夕食摂取不良だったが，いつも通りインスリンを打った。夜間に発汗・振戦・意識混濁が出現。Bedside血糖：34 mg/dL。静脈路は確保済み。',
+   q:'鉄則1に従い，この患者への最初の治療は何か？',
+   type:'single',cor:'A',
+   ch:[
+    {l:'A',x:'50%ブドウ糖液 40 mL（ブドウ糖として20 g）を緩徐に静注する'},
+    {l:'B',x:'頭部CTを撮影して脳血管障害を除外してから治療する'},
+    {l:'C',x:'グルカゴン1 mgを静注する（第一選択）'},
+    {l:'D',x:'血糖が50 mg/dL以下になるまで経過観察する'}
+   ],
+   fb:'正解はA。鉄則1「まずバイタルを確認し，低血糖を必ず除外する」。低血糖（血糖<60 mg/dL）による意識障害→50%ブドウ糖液40 mL（=10〜20 g）を静注。意識混濁があれば経口（C）は誤嚥リスクで不可。グルカゴン（C）は静脈路がない場合の代替。15分後に血糖を再確認する。',
+   fbt:'鉄則1：まずはほかのバイタルサインに問題がないことを確認し，次に低血糖を必ず除外する！'},
+  {tno:'2',tphrase:'意識障害の鑑別はAIUEO TIPSで行う',
+   scene:'50%ブドウ糖液で補正したが意識が改善しない。AIUEO TIPSで鑑別を進める。',
+   q:'AIUEO TIPSの各文字が示す意味を正しく選べ（複数選択）',
+   type:'multi',cor:['A','B','C'],
+   ch:[
+    {l:'A',x:'A＝Alcohol（アルコール），I＝Insulin（インスリン/低血糖），U＝Uremia（尿毒症），E＝Encephalopathy（脳症）/Electrolyte（電解質），O＝Overdose（薬物過量）'},
+    {l:'B',x:'T＝Trauma（外傷），I＝Infection（感染症），P＝Psychiatric（精神科疾患），S＝Stroke（脳卒中）/Seizure（けいれん）'},
+    {l:'C',x:'これらを使って系統的に意識障害の原因を検索し，見逃しを防ぐ'},
+    {l:'D',x:'AIUEO TIPSは心臓病の分類であり，意識障害には使わない'}
+   ],
+   fb:'A・B・Cが正解。AIUEO TIPSは意識障害の原因を系統的に検索するためのツール。このツールを使うことで「こんな原因があったのか」という見逃しを防げる。まず可逆的・治療可能な原因（低血糖・電解質異常・薬剤・感染症）から素早く除外していく。',
+   fbt:'鉄則2：意識障害の鑑別はAIUEO TIPSで行う'},
+  {tno:'3',tphrase:'脳梗塞の意識障害はまれ',
+   scene:'突然の意識障害で搬入された70歳男性。「脳梗塞だろう」という先入観のもとで対応が遅れてしまった。',
+   q:'鉄則3「脳梗塞の意識障害はまれ」の意味として正しいのはどれか？',
+   type:'single',cor:'C',
+   ch:[
+    {l:'A',x:'脳梗塞は意識障害を必ず起こす疾患なので，まずMRIを撮影すべき'},
+    {l:'B',x:'意識障害があれば脳梗塞を最初に疑うのが原則'},
+    {l:'C',x:'脳梗塞単独で意識障害をきたすことはまれ（大きな中大脳動脈梗塞・脳幹梗塞は除く）→AIUEO TIPSで可逆的原因を先に除外する。「脳梗塞だろう」と先入観を持つと低血糖・薬剤・電解質異常を見逃す'},
+    {l:'D',x:'脳梗塞では必ず片麻痺・失語を伴うので意識障害だけなら脳梗塞は除外できる'}
+   ],
+   fb:'正解はC。鉄則3「脳梗塞の意識障害はまれ」。脳梗塞単独（特に前方循環）で意識障害をきたすことは少ない（例外：大きな中大脳動脈梗塞・脳幹・視床梗塞）。「意識障害＝脳梗塞」という先入観は危険で，低血糖・薬剤・電解質異常など治療しやすい原因を見逃す原因になる。AIUEO TIPSで可逆的原因を先に除外することが重要。',
+   fbt:'鉄則3：脳梗塞の意識障害はまれ（先入観を持たずAIUEO TIPSで鑑別を）'},
+  {tno:'4〜5',tphrase:'病歴聴取で意識障害と失神を区別，失神は必ず心原性を除外',
+   scene:'「突然倒れた」65歳男性が搬入された。目撃者の話では「数秒でおかしくなり，2〜3分後には完全に回復した」。現在は意識清明。',
+   q:'意識障害か失神かを区別するために重要な病歴はどれか？（複数選択）',
+   type:'multi',cor:['A','B','C'],
+   ch:[
+    {l:'A',x:'発症の経緯：突然発症（失神・てんかんが多い）か緩徐発症（代謝性・感染性が多い）か'},
+    {l:'B',x:'持続時間：数秒〜数分で完全に回復した（失神の特徴）か，長時間続いたか'},
+    {l:'C',x:'前駆症状：動悸・胸痛・眼前暗黒感があった（心原性・血管迷走神経性失神）か，アウラがあった（てんかん）か'},
+    {l:'D',x:'身長・体重（BMI）：失神の鑑別に直接関係する'}
+   ],
+   fb:'A・B・Cが正解。失神の特徴：①突然発症②短時間（通常1分未満）で完全回復③前駆症状（動悸・胸痛・眼前暗黒感）。鉄則4「病歴聴取で意識障害と失神を区別」し，鉄則5「失神は必ず心原性を除外」（12誘導心電図必須）。心原性失神（Brugada症候群・QT延長・完全房室ブロック）は突然死のリスクがある。',
+   fbt:'鉄則4：病歴聴取で意識障害と失神を区別　鉄則5：失神は必ず心原性を除外（12誘導心電図必須）'},
+  {tno:'4',tphrase:'腰椎穿刺は頭蓋内圧亢進を除外してから行う',
+   scene:'発熱38.9°C＋激しい頭痛＋項部硬直がある35歳男性。細菌性髄膜炎を疑い腰椎穿刺を行おうとしている。',
+   q:'腰椎穿刺前に行うべきことは何か？正しい対応を選べ。',
+   type:'single',cor:'C',
+   ch:[
+    {l:'A',x:'細菌性髄膜炎が疑われるので，すぐに腰椎穿刺を行う'},
+    {l:'B',x:'腰椎穿刺は感染リスクがあるので施行しない'},
+    {l:'C',x:'まず頭部CTで脳ヘルニアを除外する。ただし細菌性髄膜炎が強く疑われる場合は，CTを待たずに①血液培養採取→②抗菌薬（CTRX 2g）＋デキサメタゾン投与→③CT→④腰椎穿刺の順で行う'},
+    {l:'D',x:'腰椎穿刺の結果が出るまで抗菌薬は投与しない'}
+   ],
+   fb:'正解はC。鉄則4「腰椎穿刺は頭蓋内圧亢進を除外してから」。頭蓋内圧亢進時の腰椎穿刺→脳ヘルニア（致命的）。しかし細菌性髄膜炎では抗菌薬を遅らせてはいけない。正しい順序：①血液培養採取②CTRX 2g＋デキサメタゾン投与③CT④（ヘルニアなければ）腰椎穿刺。',
+   fbt:'鉄則4：腰椎穿刺は頭蓋内圧亢進（頭部CT）を除外してから行う'}
+ ]},
+
+{id:'c5',ph:1,icon:'💓',title:'Ch.5 徐脈・頻脈',sub:'まず循環動態の安定性を確認する',diff:3,
+ tlist:['不整脈をみたら，まず循環動態の安定性を確認する','循環動態が不安定な頻脈は血行動態安定化が最優先→カルディオバージョン','QRS幅で頻脈を鑑別する','徐脈で症候性ならアトロピン0.5〜1 mgから'],
+ qs:[
+  {tno:'1',tphrase:'不整脈をみたら，まず循環動態の安定性を確認する',
+   scene:'モニターで心室頻拍（VT）のアラームが鳴った。病棟へ走って向かう途中で考えること。',
+   q:'鉄則1「まず循環動態の安定性を確認する」。病室に入って最初に確認すべき3つは何か？',
+   type:'single',cor:'B',
+   ch:[
+    {l:'A',x:'①心電図の波形の詳細②過去の心電図との比較③心エコーを手配'},
+    {l:'B',x:'①意識はあるか②血圧は何 mmHgか③症状（動悸・胸痛・息切れ）はあるか　→これで「安定か不安定か」を判断'},
+    {l:'C',x:'①アミオダロンを準備②リドカインを準備③除細動器を充電'},
+    {l:'D',x:'①まず自己紹介②病歴を詳しく聴取③同意書にサイン'}
+   ],
+   fb:'正解はB。不整脈対応の最初のステップは「安定 or 不安定」の判断。①意識②血圧③症状（胸痛・息切れ・失神感）を即座に確認する。安定→薬物治療やレートコントロール。不安定→原因を問わず同期式直流通電（カルディオバージョン）が最優先。',
+   fbt:'鉄則1：不整脈をみたら，まず循環動態の安定性を確認する'},
+  {tno:'2',tphrase:'循環動態が不安定な頻脈→カルディオバージョン',
+   scene:'68歳女性，術後2日目。HR 168/分・不整，BP 80/50 mmHg，動悸・息切れあり。心電図：心房細動（AF）。',
+   q:'この患者への正しい対応はどれか？',
+   type:'single',cor:'C',
+   ch:[
+    {l:'A',x:'ジルチアゼム（ヘルベッサー）を静注してレートをコントロールする'},
+    {l:'B',x:'アミオダロン150 mgをゆっくり静注する'},
+    {l:'C',x:'循環動態不安定（BP 80/50＋症状あり）→同期式直流通電（カルディオバージョン）を準備・施行する。薬剤の選択を考えている場合ではない'},
+    {l:'D',x:'経過観察。自然停止を待つ'}
+   ],
+   fb:'正解はC。循環動態が不安定な頻脈には，原因（AF・SVT・VT）を問わず，同期式直流通電（カルディオバージョン）が最優先。薬剤（A・B）を試している時間はない。ジルチアゼムや抗不整脈薬は，循環動態が安定している場合のみ使用する。',
+   fbt:'鉄則2：循環動態が不安定な頻脈は血行動態安定化が最優先→カルディオバージョン'},
+  {tno:'2',tphrase:'頻脈をみたらQRS幅とリズムに注目し，洞性頻脈か否かを判断',
+   scene:'循環動態安定の28歳女性，HR 180/分・整。12誘導心電図を施行した。',
+   q:'鉄則2「QRS幅とリズムに注目する」に基づき，narrow/wide QRSでの鑑別として正しいのはどれか？',
+   type:'single',cor:'B',
+   ch:[
+    {l:'A',x:'QRS幅よりも心拍数が大切で，180/分以上は全てVTとして治療する'},
+    {l:'B',x:'Narrow QRS（<120 ms）・整：洞性頻脈・PSVT・心房粗動。Narrow QRS・不整：心房細動。Wide QRS（≥120 ms）・整：心室頻拍（VT）・変行伝導。Wide QRS・不整：心室細動・多源性VT。まず洞性頻脈（P波あり・正常PR）かどうかを確認する'},
+    {l:'C',x:'リズムが整ならば心室頻拍は除外できる'},
+    {l:'D',x:'心電図よりも先に抗不整脈薬を投与する'}
+   ],
+   fb:'正解はB。鉄則2「QRS幅とリズムに注目し，洞性頻脈か否かを判断」。Wide QRS（≥120ms）は心室頻拍（VT）の可能性が高く，不安定ならカルディオバージョン。洞性頻脈の鑑別が重要（原因：発熱・貧血・PE・甲状腺機能亢進症・心不全・疼痛）→原因治療が優先で，むやみにレートを下げると危険。',
+   fbt:'鉄則2：頻脈をみたらQRS幅とリズムに注目し，洞性頻脈か否かを判断'},
+  {tno:'4',tphrase:'発作性上室性頻拍（PSVT）には，ATP製剤',
+   scene:'28歳女性，繰り返す動悸。HR 180/分・整，narrow QRS，P波確認できない。循環動態安定。Valsalva手技を試みたが停止しなかった。',
+   q:'次の治療はどれか？',
+   type:'single',cor:'B',
+   ch:[
+    {l:'A',x:'すぐにカルディオバージョン（電気的除細動）を行う'},
+    {l:'B',x:'ATP製剤（アデホス®）10 mgを急速静注する（モニター・除細動器を準備した上で）'},
+    {l:'C',x:'ジルチアゼム（ヘルベッサー®）静注を第一選択にする'},
+    {l:'D',x:'まずβブロッカーを内服してもらう'}
+   ],
+   fb:'正解はB。鉄則4「PSVTには，ATP製剤」。Valsalva手技（成功率約50%）が無効ならATP製剤（アデホス®）10 mgを急速静注（半減期が極めて短いため，ライン根元から急速に後押し生食で流す）。投与後に数秒間完全房室ブロックになるため心電図モニター必須。無効なら20mgを2回まで追加可。',
+   fbt:'鉄則4：発作性上室性頻拍（PSVT）には，ATP製剤（アデホス® 10 mgを急速静注）'},
+  {tno:'5',tphrase:'心不全や低血圧を伴う頻拍性心房細動には，Caブロッカー禁忌',
+   scene:'68歳女性，急性心不全で入院中。心房細動HR 160/分が出現。BP 100/70 mmHg，軽度の息切れあり（循環動態は安定）。研修医が「レートコントロールにジルチアゼム（Caブロッカー）を使おう」と言っている。',
+   q:'この判断は正しいか？鉄則5に基づいて答えよ。',
+   type:'single',cor:'B',
+   ch:[
+    {l:'A',x:'正しい。AFのレートコントロールには常にジルチアゼムが第一選択'},
+    {l:'B',x:'誤り。急性心不全（低EF・うっ血性心不全）に対してCaブロッカー（ジルチアゼム・ベラパミル）は陰性変力作用で心機能をさらに悪化させるため禁忌に準じる。心不全合併AFのレートコントロールにはジゴキシンまたはアミオダロンを選択する'},
+    {l:'C',x:'正しい。心不全があってもジルチアゼムは使用できる'},
+    {l:'D',x:'どちらでもよい。まず試してみて効果を確認する'}
+   ],
+   fb:'正解はB。鉄則5「心不全や低血圧を伴う頻拍性心房細動には，Caブロッカー禁忌」。ジルチアゼム・ベラパミルは陰性変力作用（心収縮力低下）があり，心不全・低EFの患者には禁忌に準じる。心不全合併AFのレートコントロールにはジゴキシン（0.25〜0.5mg IV）またはアミオダロンを選択する。',
+   fbt:'鉄則5：心不全や低血圧を伴う頻拍性心房細動には，Caブロッカー禁忌（陰性変力作用で心不全を悪化させる）'},
+  {tno:'4',tphrase:'徐脈で症候性ならアトロピン0.5〜1 mgから',
+   scene:'65歳男性，意識消失のエピソードあり，BP 82/50 mmHg。心電図：完全房室ブロック，HR 38/分。',
+   q:'症候性徐脈への正しい薬物治療はどれか？',
+   type:'single',cor:'B',
+   ch:[
+    {l:'A',x:'ジルチアゼム（Ca拮抗薬）を静注して房室伝導を整える'},
+    {l:'B',x:'アトロピン0.5〜1 mg静注を行う（最大3 mg。無効なら経皮ペーシング）'},
+    {l:'C',x:'βブロッカーを投与して整脈化する'},
+    {l:'D',x:'アドレナリン1 mgをすぐに静注する'}
+   ],
+   fb:'正解はB。症候性徐脈の第一選択はアトロピン0.5〜1 mg静注（最大3 mg）。効果不十分なら①ドパミン持続静注（2〜10μg/kg/分）②アドレナリン持続静注③経皮ペーシング（TCP）へ。βブロッカー（C）・Ca拮抗薬（A）は徐脈をさらに悪化させる禁忌。',
+   fbt:'鉄則4：徐脈で症候性ならアトロピン0.5〜1 mgから'},
+  {tno:'6',tphrase:'不安定な徐脈は，硫酸アトロピンとペーシング',
+   scene:'65歳男性，完全房室ブロック，HR 36/分，意識消失，BP 72/46 mmHg。アトロピン1 mgを2回（計2 mg）静注したが，HR 42/分・BP 78/50と改善不十分。',
+   q:'アトロピン無効の不安定な徐脈への次の対応はどれか？',
+   type:'single',cor:'C',
+   ch:[
+    {l:'A',x:'アトロピンをさらに追加投与する（最大量を超えても構わない）'},
+    {l:'B',x:'βブロッカーを投与して洞調律に整える'},
+    {l:'C',x:'経皮ペーシング（TCP：transcutaneous pacing）を開始する（または経静脈ペーシングへ）。同時にドパミン2〜10μg/kg/分またはアドレナリン持続静注を開始する'},
+    {l:'D',x:'カルディオバージョン（同期式電気的除細動）を行う'}
+   ],
+   fb:'正解はC。鉄則6「不安定な徐脈は，硫酸アトロピンとペーシング」。アトロピンの最大量は3 mg（それ以上は効果がなく副作用のみ）。アトロピン無効の不安定な徐脈には経皮ペーシング（TCP）を開始する。同時にドパミン（2〜10μg/kg/分）またはアドレナリン（0.1〜0.5μg/kg/分）持続静注も有効。永続する房室ブロックには心臓ペースメーカーの植え込みを検討。',
+   fbt:'鉄則6：不安定な徐脈は，硫酸アトロピンとペーシング（アトロピン最大3 mg，無効なら経皮ペーシング）'}
+ ]},
+
+{id:'c6',ph:1,icon:'💔',title:'Ch.6 胸痛',sub:'5 killer chest painを見逃すな！',diff:3,
+ tlist:['胸痛をみたら，まず5 killer chest pain（急性冠症候群・急性大動脈解離・肺血栓塞栓症・緊張性気胸・特発性食道破裂）を鑑別する','ACSを疑ったら12誘導心電図を施行して，ACSを疑う経過であれば循環器内科コールをためらわない','PEを疑ったらD-dimerとmodified Wells criteriaを参考にして，CTなどの画像検査を行う','気胸では緊張性気胸の鑑別が最優先'],
+ qs:[
+  {tno:'1',tphrase:'5 killer chest painを鑑別する',
+   scene:'胸痛患者が来院した。どの疾患を最初に鑑別すべきかを判断する。',
+   q:'「5 killer chest pain」を正しく列挙しているのはどれか？',
+   type:'single',cor:'B',
+   ch:[
+    {l:'A',x:'① ACS  ② 心筋炎  ③ 急性心膜炎  ④ 食道炎  ⑤ 肋間神経痛'},
+    {l:'B',x:'① 急性冠症候群（ACS）  ② 急性大動脈解離  ③ 肺血栓塞栓症（PE）  ④ 緊張性気胸  ⑤ 特発性食道破裂'},
+    {l:'C',x:'① 肺炎  ② 胸膜炎  ③ 不整脈  ④ 胃食道逆流  ⑤ パニック障害'},
+    {l:'D',x:'① 狭心症  ② 不安定狭心症  ③ 心筋梗塞  ④ 心不全  ⑤ 弁膜症'}
+   ],
+   fb:'正解はB。5 killer chest pain（見逃すと致死的な5疾患）：①ACS②急性大動脈解離③PE④緊張性気胸⑤特発性食道破裂。胸痛患者をみたら，まずこの5つを念頭に置いてバイタル確認→12誘導ECG→必要に応じてCT・胸部X線で迅速に鑑別する。',
+   fbt:'鉄則1：胸痛をみたら，まず5 killer chest painを鑑別する'},
+  {tno:'2',tphrase:'ACSを疑ったら12誘導心電図を施行して，循環器内科コールをためらわない',
+   scene:'75歳男性，突然の胸部圧迫感・左肩への放散痛。12誘導心電図でⅡ・Ⅲ・aVFのST上昇2 mm。',
+   q:'STEMIと診断した。次の行動として正しい順序・内容を選べ。',
+   type:'single',cor:'C',
+   ch:[
+    {l:'A',x:'トロポニン結果（4〜6時間後）が出てから循環器内科に連絡する'},
+    {l:'B',x:'大動脈解離を造影CTで除外してから心カテを検討する'},
+    {l:'C',x:'12誘導ECGでSTEMI確定→循環器内科・カテーテル室に緊急コール（D2B 90分以内目標）→アスピリン200 mg＋クロピドグレル300 mg経口→ヘパリン静注→カテ室へ'},
+    {l:'D',x:'まず患者・家族に説明してから循環器内科に電話する'}
+   ],
+   fb:'正解はC。STEMIはTime is muscle（時間＝心筋）。D2B（ドア〜バルーン）時間90分以内が目標。トロポニン結果（A）を待つのは誤り。循環器内科コールと並行して抗血小板薬（アスピリン200 mg＋クロピドグレル300 mg）・ヘパリンを投与する。鉄則2「ためらわない」が重要。',
+   fbt:'鉄則2：ACSを疑ったら12誘導心電図を施行して，ACSを疑う経過であれば循環器内科コールをためらわない'},
+  {tno:'3',tphrase:'PEを疑ったらD-dimerとmodified Wells criteriaを参考にして，CTなどの画像検査を行う',
+   scene:'入院中（術後3日）の患者，突然の呼吸困難・胸痛，SpO₂ 92%，HR 110/分，下腿腫脹あり。',
+   q:'鉄則3「PEを疑ったらD-dimerとWells criteriaを参考に」。次の行動として正しいのはどれか？',
+   type:'single',cor:'C',
+   ch:[
+    {l:'A',x:'D-dimerが正常なら，術後患者でもPEは除外できる'},
+    {l:'B',x:'まず心電図でS1Q3T3パターンを確認してからCTAを考慮する（S1Q3T3は感度が高い）'},
+    {l:'C',x:'Wells criteriaで事前確率を評価（術後臥床・HR>100・DVT症状あり→高リスク）→造影CT肺動脈撮影（CTPA）を施行する。高リスク例ではD-dimer陰性でも除外できない'},
+    {l:'D',x:'呼吸困難は喘息の発作だと考え，気管支拡張薬を投与する'}
+   ],
+   fb:'正解はC。鉄則3「PEを疑ったらD-dimerとmodified Wells criteriaを参考に」。術後臥床はPEの高リスク。高リスク例ではD-dimer値に関わらずCTPA（造影CT肺動脈撮影）が必要。S1Q3T3（B）はPEに特異的だが感度は20〜30%程度で除外には使えない。修正Wells基準≥5点→高リスク→直接CTPA。',
+   fbt:'鉄則3：肺血栓塞栓症（PE）を疑ったらD-dimerとmodified Wells criteriaを参考にして，CTなどの画像検査を行う'},
+  {tno:'4',tphrase:'PEの重症度はPESIスコアと右室機能不全所見/心筋バイオマーカーで判断する',
+   scene:'CTでPEと診断された。バイタル：BP 110/70，HR 104，SpO₂ 93%。エコーで右室拡大あり，トロポニンT 0.12↑。',
+   q:'PE確診後の重症度評価として正しいのはどれか？',
+   type:'single',cor:'B',
+   ch:[
+    {l:'A',x:'血圧が保たれているので軽症PE（血栓溶解療法は不要）'},
+    {l:'B',x:'PESIスコアで死亡リスクを評価。さらに右室機能不全所見（心エコー：右室拡大・右心負荷）＋心筋バイオマーカー（トロポニン↑・BNP↑）があれば中間高リスクPE（準大量PE）→入院・抗凝固療法・循環器内科コンサルト'},
+    {l:'C',x:'PESIスコアは癌患者にしか使わない'},
+    {l:'D',x:'全例で血栓溶解療法（tPA）が必要'}
+   ],
+   fb:'正解はB。鉄則4「PEの重症度はPESIスコアと右室機能不全所見/心筋バイオマーカーで判断する」。大量PE（ショック・低血圧）→血栓溶解療法。準大量PE（血圧正常だが右心負荷所見・バイオマーカー陽性）→抗凝固＋厳重モニタリング，血栓溶解療法を検討。低リスク→抗凝固療法のみ。',
+   fbt:'鉄則4：肺血栓塞栓症の重症度はPESIスコアと右室機能不全所見/心筋バイオマーカーで判断する'},
+  {tno:'4',tphrase:'気胸では緊張性気胸の鑑別が最優先',
+   scene:'20歳男性，突然の右胸痛と呼吸困難。BP 86/58 mmHg，HR 128，SpO₂ 88%。右呼吸音消失，頸静脈怒張，気管が左に偏位。',
+   q:'緊張性気胸と診断した。取るべき行動は？',
+   type:'single',cor:'B',
+   ch:[
+    {l:'A',x:'胸部X線で確認してから処置を検討する'},
+    {l:'B',x:'臨床診断（呼吸音消失＋頸静脈怒張＋気管偏位）のみで即時処置：鎖骨中線・第2肋間（または第5肋間・中腋窩線）に18G針で緊急脱気→胸腔ドレーン挿入'},
+    {l:'C',x:'造影CTで気胸の程度を確認してからドレーン挿入を判断する'},
+    {l:'D',x:'酸素投与のみで様子観察する'}
+   ],
+   fb:'正解はB。緊張性気胸の三徴：①一側呼吸音消失②頸静脈怒張③気管偏位。これが揃えば臨床診断のみで即時処置。X線・CT（A・C）を待つと心停止に至る。処置：18G針を鎖骨中線・第2肋間（肋骨上縁）に挿入して脱気→胸腔ドレーン挿入で根治。',
+   fbt:'鉄則4（気胸）：気胸では緊張性気胸の鑑別が最優先（臨床診断のみで即時処置）'}
+ ]},
+
+{id:'c7',ph:1,icon:'🩺',title:'Ch.7 腹痛',sub:'「破裂」「閉塞」「捻転」の3つのキーワードを念頭に',diff:2,
+ tlist:['急性腹症では「破裂」「閉塞」「捻転」の3つのキーワードを念頭に置いて鑑別を考察する','腹部診察は系統的に（視診→聴診→打診→触診の順）','腹膜刺激症状（筋性防御・反跳痛）があれば緊急手術を考慮'],
+ qs:[
+  {tno:'1',tphrase:'急性腹症では「破裂」「閉塞」「捻転」の3つを念頭に',
+   scene:'70歳男性，突然の激しい腹痛でBP 84/52 mmHg，HR 118。腹部に拍動性腫瘤を触知。',
+   q:'「破裂・閉塞・捻転」で考える。この患者が最も疑われる「破裂」の疾患は？',
+   type:'single',cor:'B',
+   ch:[
+    {l:'A',x:'急性虫垂炎（→穿孔性腹膜炎へ移行）'},
+    {l:'B',x:'腹部大動脈瘤（AAA）破裂：低血圧＋腹部拍動性腫瘤が揃えばこれ。ただちに外科コール'},
+    {l:'C',x:'消化性潰瘍穿孔（→腹腔内遊離ガス・free airで診断）'},
+    {l:'D',x:'過敏性腸症候群'}
+   ],
+   fb:'正解はB。AAAの古典的三徴：①突然の激しい腹痛②低血圧③腹部拍動性腫瘤。鉄則1「破裂」の代表疾患。循環動態が保たれていれば緊急造影CT，保たれていなければ直接手術室へ（CT待ちは命取り）。外科に即コール。',
+   fbt:'鉄則1：急性腹症では「破裂」「閉塞」「捻転」の3つのキーワードを念頭に置いて鑑別を考察する'},
+  {tno:'1詳細',tphrase:'急性腹症のキーワード「破裂・閉塞・捻転」に該当する疾患',
+   scene:'急性腹症の患者に「破裂・閉塞・捻転」を念頭に鑑別を考える。',
+   q:'「破裂・閉塞・捻転」それぞれに該当する疾患の正しい組み合わせはどれか？',
+   type:'single',cor:'A',
+   ch:[
+    {l:'A',x:'破裂：AAA・消化管穿孔・肝細胞癌破裂・異所性妊娠破裂　閉塞：急性腸間膜血行障害・腸重積・急性心筋梗塞　捻転：腸閉塞・S状結腸軸捻転・卵巣嚢腫茎捻転'},
+    {l:'B',x:'破裂：虫垂炎・急性膵炎・腸炎　閉塞：心臓病・脳梗塞　捻転：胃潰瘍'},
+    {l:'C',x:'破裂：急性胆嚢炎・大腸癌　閉塞：鼠径ヘルニア嵌頓　捻転：尿路結石'},
+    {l:'D',x:'3つのキーワードはあくまで教育的な概念で，実際の鑑別には使わない'}
+   ],
+   fb:'正解はA。「破裂」：AAA・消化管穿孔（潰瘍・憩室）・肝細胞癌破裂・異所性妊娠破裂。「閉塞」：急性腸間膜動脈閉塞（腸管壊死）・腸重積・急性心筋梗塞。「捻転」：腸閉塞・S状結腸軸捻転・卵巣嚢腫茎捻転。これらは緊急手術を要する疾患群であり，常に念頭に置いて鑑別する。',
+   fbt:'鉄則1〜2：急性腹症では「破裂」「閉塞」「捻転」の3つのキーワードを念頭に置いて鑑別を考察する'},
+  {tno:'腹部診察',tphrase:'腹部診察は視診→聴診→打診→触診の順で',
+   scene:'急性腹痛患者の腹部診察を行う場面。',
+   q:'腹部診察の正しい順番と，各診察のポイントはどれか？',
+   type:'single',cor:'C',
+   ch:[
+    {l:'A',x:'触診（圧痛確認）→聴診（腸音）→打診→視診の順で行う'},
+    {l:'B',x:'腹部はどの順番で診察してもよい'},
+    {l:'C',x:'視診（手術瘢痕・腹部膨満・腸型）→聴診（腸蠕動音：亢進＝腸閉塞，消失＝腹膜炎）→打診（鼓音＝腸閉塞，濁音＝腹水・腫瘤）→触診（痛みのある部位は最後に）。また膝を曲げると腹筋が弛緩して診察しやすくなる'},
+    {l:'D',x:'腹部はまず触診で筋性防御を確認してから，次の診察を進める'}
+   ],
+   fb:'正解はC。腹部診察は「視診→聴診→打診→触診」の順。特に触診は最後（痛みの強い部位は最後に触れる）。腸蠕動音亢進→機械的腸閉塞（金属音も聴かれることがある）。腸蠕動音消失→腹膜炎（腸管麻痺）のサイン。Carnett徴候（仰臥位で頭を上げて腸筋に力を入れたとき疼痛増強→腹壁病変，疼痛軽減→腹腔内病変）も有用。',
+   fbt:'腹部診察は視診→聴診→打診→触診の順で（痛みのある部位は最後に触れる）'},
+  {tno:'3',tphrase:'腹膜刺激症状があれば緊急手術を考慮',
+   scene:'55歳男性，NSAIDs常用，突然の上腹部痛。腹部：板状硬，Blumberg徴候(+)，腸蠕動音消失。立位X線で横隔膜下free air(+)。',
+   q:'腹膜刺激症状を確認した。次にとる行動をすべて選べ（複数選択）',
+   type:'multi',cor:['A','B','C'],
+   ch:[
+    {l:'A',x:'消化管穿孔・腹膜炎として外科に緊急コンサルトする'},
+    {l:'B',x:'末梢ルート2本確保・輸液蘇生・絶飲食・尿道カテーテル挿入（尿量管理）'},
+    {l:'C',x:'抗菌薬投与開始（嫌気性菌＋グラム陰性菌カバー：TAZ/PIPC または CTRX＋メトロニダゾール）'},
+    {l:'D',x:'内視鏡で穿孔部位を直接確認する'}
+   ],
+   fb:'A・B・Cが正解。D（内視鏡）は穿孔時禁忌（空気注入で腹腔内圧が上がり汚染が拡大）。腹膜刺激症状（板状硬・反跳痛）があれば，緊急外科処置が必要。外科コール・輸液・抗菌薬は並行して行う。',
+   fbt:'鉄則3：腹膜刺激症状（筋性防御・反跳痛）があれば緊急手術を考慮'}
+ ]},
+
+{id:'c8',ph:1,icon:'💢',title:'Ch.8 頭痛',sub:'くも膜下出血を絶対に見逃すな！',diff:2,
+ tlist:['頭痛をみたら，まずSAH（くも膜下出血）を除外する','「今まで経験した中で最悪の頭痛（thunderclap headache）」はSAHまで除外が必要','CT陰性でも発症12〜24時間後の腰椎穿刺でキサントクロミアを確認する'],
+ qs:[
+  {tno:'1〜2',tphrase:'「今まで経験した中で最悪の頭痛」はSAHまで除外が必要',
+   scene:'48歳女性，「今まで経験したことのない，突然の激しい頭痛」（thunderclap headache）。嘔吐1回，項部硬直(+)。片頭痛の既往あり。',
+   q:'「片頭痛の既往があるから片頭痛だろう」という診断は正しいか？',
+   type:'single',cor:'B',
+   ch:[
+    {l:'A',x:'正しい。片頭痛の既往があれば，まずトリプタンを投与して観察する'},
+    {l:'B',x:'誤り。Thunderclap headache（突発・最大強度の頭痛）＋項部硬直は，既往歴に関係なくSAHを除外するまで動いてはいけない。頭部単純CTを緊急施行する'},
+    {l:'C',x:'正しい。嘔吐があるから偏頭痛として制吐薬を投与する'},
+    {l:'D',x:'頭痛はストレス性と考えられるので精神科に紹介する'}
+   ],
+   fb:'正解はB。Thunderclap headacheの鉄則：既往歴に関係なく，SAH（くも膜下出血）を除外するまで「いつもの頭痛」と診断してはいけない。頭部単純CTを緊急施行（発症24時間以内の感度92〜98%）。CT陰性でも12〜24時間後に腰椎穿刺でキサントクロミアを確認する。',
+   fbt:'鉄則2：「今まで経験した中で最悪の頭痛（thunderclap headache）」はSAHまで除外が必要'},
+  {tno:'1',tphrase:'まずは脳血管疾患の可能性がないかチェック',
+   scene:'67歳男性，頭痛で外来来院。頭痛の既往はない。血圧 172/108 mmHg，意識清明，片麻痺はないが軽い頭痛が2週間続いている。',
+   q:'鉄則1「まずは脳血管疾患の可能性がないかチェック」。緊急度が高い所見はどれか？（複数選択）',
+   type:'multi',cor:['A','B','C'],
+   ch:[
+    {l:'A',x:'"人生最悪の頭痛"または"突然発症の強い頭痛"（→SAH疑い）'},
+    {l:'B',x:'高血圧＋神経症状・乳頭浮腫（→高血圧性脳症・PRES疑い）'},
+    {l:'C',x:'頭痛の既往がない50歳以上の新規発症頭痛（→脳血管障害・腫瘍疑い）'},
+    {l:'D',x:'以前から繰り返す月経時の頭痛（→片頭痛の特徴，緊急度は低い）'}
+   ],
+   fb:'A・B・Cが正解。鉄則1「まずは脳血管疾患の可能性がないかチェック」。頭痛のred flags（SNOOP）：Systemic（発熱・体重減少）・Neurologic（意識障害・けいれん・局所神経症状）・Onset（突然発症・人生最悪）・Older（50歳以上の新規）・Previous（パターン変化）。これらがあれば頭部CT/MRIを優先する。D（月経関連・繰り返す片頭痛）は緊急度が低い。',
+   fbt:'鉄則1：まずは脳血管疾患の可能性がないかチェック（red flags：SNOOP）'},
+  {tno:'3',tphrase:'CT陰性でも発症12〜24時間後の腰椎穿刺でキサントクロミアを確認する',
+   scene:'48歳女性，thunderclap headache。頭部CT（発症1時間後）：正常所見。「CTが正常なのでSAHは除外できた」と研修医が言っている。',
+   q:'この判断は正しいか？鉄則3に基づいて答えよ。',
+   type:'single',cor:'B',
+   ch:[
+    {l:'A',x:'正しい。CT正常ならSAHは完全に除外できる'},
+    {l:'B',x:'誤り。頭部CTのSAH診断感度は発症6時間以内で98%程度だが，時間が経つと感度が低下する。CT陰性でも12〜24時間後に腰椎穿刺を行い，キサントクロミア（キシロスコープまたは分光光度計）を確認して初めてSAHを除外できる'},
+    {l:'C',x:'腰椎穿刺はどの患者にも行う必要はなく，症状が改善したら終了してよい'},
+    {l:'D',x:'MRIを撮影すれば腰椎穿刺は不要'}
+   ],
+   fb:'正解はB。鉄則3「CT陰性でも発症12〜24時間後の腰椎穿刺でキサントクロミアを確認する」。頭部CTのSAH感度：発症6時間以内98%→24時間後93%→5日後85%と低下する。Xanthochromia（黄色調髄液）は出血後2〜4時間で出現し，2〜3週間持続。RBC計数だけでは腰椎穿刺による血液混入との鑑別が困難で，分光光度計によるキサントクロミア確認が重要。',
+   fbt:'鉄則3：CT陰性でも発症12〜24時間後の腰椎穿刺でキサントクロミアを確認する'}
+ ]},
+
+{id:'c9',ph:1,icon:'🤢',title:'Ch.9 嘔気・嘔吐',sub:'「NAVSEA」で鑑別を',diff:1,
+ tlist:['嘔気をみたらまず原因をアセスメント，安易な投薬に走らない','嘔気の6つの原因は「NAVSEA」','オピオイド使用時には必ず嘔気対策','担癌患者の嘔気の鑑別を忘れずに','嘔気・嘔吐で急性冠症候群（ACS）を見逃さない'],
+ qs:[
+  {tno:'1',tphrase:'嘔気をみたらまず原因をアセスメント，安易な投薬に走らない',
+   scene:'入院中の患者から「気持ち悪い」とナースコール。来院5日前から腹部膨満・排ガスなし・嘔気・嘔吐。腸蠕動音亢進・金属音，腹部全体に圧痛，打診で鼓音。',
+   q:'制吐薬をすぐに投与してよいか？鉄則1に基づいて判断せよ。',
+   type:'single',cor:'B',
+   ch:[
+    {l:'A',x:'まずメトクロプラミドを投与して，効かなければ次の対処を考える'},
+    {l:'B',x:'制吐薬の前に原因をアセスメントする。この所見（排ガスなし・腸蠕動音亢進・金属音・鼓音）は腸閉塞を強く示唆→腹部X線（鏡面像確認）→外科コンサルト'},
+    {l:'C',x:'ドンペリドン坐薬を投与して様子を見る'},
+    {l:'D',x:'脱水だと思うので輸液を急速投与する'}
+   ],
+   fb:'正解はB。鉄則1「まず原因をアセスメント，安易な投薬に走らない」。この症例は腸閉塞（閉塞・捻転）の可能性が高く，制吐薬を投与して見逃すと腸管壊死・穿孔に至る。NAVSEAで原因を確認してから治療薬を選択する。',
+   fbt:'鉄則1：嘔気をみたらまず原因をアセスメント，安易な投薬に走らない'},
+  {tno:'2',tphrase:'嘔気の6つの原因は「NAVSEA」',
+   scene:'外来で嘔気・嘔吐を主訴に来院した患者。NAVSEAで原因を系統的に考える。',
+   q:'NAVSEAの各原因と対応する病態の正しい組み合わせはどれか？',
+   type:'single',cor:'A',
+   ch:[
+    {l:'A',x:'N（Neurogenic/中枢性：SAH・脳腫瘍・脳炎）・A（前庭系：BPPVめまい・メニエール）・V（Visceral/内臓性：腸閉塞・虫垂炎・胆嚢炎）・S（Systemic/全身：電解質異常・尿毒症）・E（Endocrine/内分泌：妊娠・副腎不全）・A（Agent/薬剤・毒物：化学療法・アルコール）'},
+    {l:'B',x:'N（ナイロビウイルス）・A（アシドーシス）・V（バソプレシン）・S（ショック）・E（浮腫）・A（アルコール）'},
+    {l:'C',x:'NAVSEAは感染症の鑑別にだけ使うもの'},
+    {l:'D',x:'N・A・V・S・E・Aの順番に検索する必要はない'}
+   ],
+   fb:'正解はA。NAVSEA：N（Neurogenic：頭蓋内疾患）→A（前庭系）→V（Visceral：腸管）→S（Systemic：全身）→E（Endocrine）→A（Agent：薬剤）。「NAVSEA（Naval Sea）」と覚える。制吐薬を使う前にこのフレームで原因を検索することが鉄則1の実践。',
+   fbt:'鉄則2：嘔気の6つの原因は「NAVSEA」'},
+  {tno:'3',tphrase:'オピオイド使用時には必ず嘔気対策',
+   scene:'癌性疼痛でモルヒネ開始予定の患者。嘔気・嘔吐の予防について検討している。',
+   q:'鉄則3「オピオイド使用時には必ず嘔気対策」。正しい予防方法はどれか？',
+   type:'single',cor:'B',
+   ch:[
+    {l:'A',x:'オピオイドによる嘔気は軽微なので，嘔気が出てから対処すればよい'},
+    {l:'B',x:'オピオイド開始時から制吐薬を予防投与する。メトクロプラミド（10 mg 3〜4回/日）またはドンペリドン，オランザピンなどが選択肢。嘔気は開始後1〜2週で自然に軽減することが多い'},
+    {l:'C',x:'オピオイドによる嘔気にはアトロピンが最も効果的'},
+    {l:'D',x:'嘔気が出たらすぐにオピオイドを中止する'}
+   ],
+   fb:'正解はB。鉄則3「オピオイド使用時には必ず嘔気対策」。オピオイドによる嘔気（延髄化学受容器帯：CTZ刺激）はほぼ全例で起こりうるため，開始時から予防的制吐薬を投与する。メトクロプラミド・ドンペリドン・オランザピン・アセナピンなどが選択肢。嘔気は通常1〜2週間で内耐性が形成されて軽減する。',
+   fbt:'鉄則3：オピオイド使用時には必ず嘔気対策（開始時から制吐薬を予防投与）'},
+  {tno:'4',tphrase:'担癌患者の嘔気の鑑別を忘れずに',
+   scene:'胃癌で化学療法中の65歳男性。嘔気・嘔吐が増悪した。',
+   q:'担癌患者の嘔気に特有の鑑別として，注意すべきものをすべて選べ（複数選択）',
+   type:'multi',cor:['A','B','C'],
+   ch:[
+    {l:'A',x:'消化管閉塞（腫瘍による圧迫・浸潤：腸閉塞・胃排出障害）'},
+    {l:'B',x:'高カルシウム血症（骨転移・PTHrP産生：Ca>10.5 mg/dLで嘔気が出る）'},
+    {l:'C',x:'化学療法・放射線治療・オピオイドによる薬剤性'},
+    {l:'D',x:'担癌患者でも嘔気は健常者と同じ原因しかないので，特別な鑑別は不要'}
+   ],
+   fb:'A・B・Cが正解。鉄則4「担癌患者の嘔気の鑑別を忘れずに」。担癌患者特有の原因：①消化管閉塞（腫瘍による狭窄・腸管麻痺）②高カルシウム血症（骨転移）③颅内転移（頭蓋内圧亢進）④化学療法・放射線・オピオイド。これらを見逃すと根本的な治療が遅れるため，制吐薬だけで対処してはいけない。',
+   fbt:'鉄則4：担癌患者の嘔気の鑑別を忘れずに（消化管閉塞・高Ca血症・脳転移・薬剤性）'},
+  {tno:'5',tphrase:'嘔気・嘔吐でACSを見逃さない',
+   scene:'65歳男性，糖尿病の既往あり，突然の嘔気・発汗。胸痛の訴えはない。BP 90/60，HR 96，発汗著明。',
+   q:'鉄則5「嘔気・嘔吐でACSを見逃さない」。この患者にすぐ行うべき検査は？',
+   type:'single',cor:'B',
+   ch:[
+    {l:'A',x:'急性胃腸炎として制吐薬を投与してから採血'},
+    {l:'B',x:'12誘導心電図を施行する（糖尿病患者の無痛性心筋梗塞は嘔気・発汗だけで発症することがある）'},
+    {l:'C',x:'腹部エコーで胆嚢炎を除外する'},
+    {l:'D',x:'食事の内容を確認して食中毒を疑う'}
+   ],
+   fb:'正解はB。鉄則5「嘔気・嘔吐でACSを見逃さない」。糖尿病患者は自律神経障害により，AMIが胸痛なしで嘔気・発汗だけで発症する（無痛性心筋梗塞）。低血圧＋発汗＋糖尿病→まず12誘導心電図を施行してSTEMI/NSTEMIを除外する。',
+   fbt:'鉄則5：嘔気・嘔吐で急性冠症候群（ACS）を見逃さない'}
+ ]},
+
+{id:'c10',ph:1,icon:'💉',title:'Ch.10 血糖異常',sub:'低血糖は今すぐ治せ！インスリン量は体重で計算する',diff:1,
+ tlist:['低血糖を疑ったら，まずBedside血糖測定を行う','低血糖の治療は50%ブドウ糖液40 mL（または20 mL）静注，経口摂取可能なら砂糖10〜20 g','インスリン投与量は年齢・腎機能・インスリン抵抗性によるが，概ね体重(kg)×0.2〜0.3単位を超速効型・持効型に分配して行う'],
+ qs:[
+  {tno:'2',tphrase:'低血糖の治療は50%ブドウ糖液40 mL（または20 mL）静注',
+   scene:'70歳男性，血糖34 mg/dL，意識混濁あり，静脈路確保済み。',
+   q:'この鉄則に基づいた正しい治療量・方法はどれか？',
+   type:'single',cor:'C',
+   ch:[
+    {l:'A',x:'50%ブドウ糖液 10 mL を急速静注する'},
+    {l:'B',x:'ジュースや砂糖を経口で飲ませる（意識混濁があっても）'},
+    {l:'C',x:'50%ブドウ糖液 40 mL を静注（緩徐に。血管外漏出注意）→15分後に血糖再検。経口摂取できなければブドウ糖点滴を継続'},
+    {l:'D',x:'インスリン拮抗薬としてグルカゴン筋注（静脈路がある場合の第一選択）'}
+   ],
+   fb:'正解はC。鉄則2：50%ブドウ糖液40 mL（ブドウ糖20 g）を静注。意識混濁があれば経口（B）は誤嚥のリスクで不可。グルカゴン（D）は静脈路がない場合の代替手段。15分後に血糖を再確認し，目標血糖（>100 mg/dL）まで繰り返す。低血糖の原因も並行して検索する。',
+   fbt:'鉄則2：低血糖の治療は50%ブドウ糖液40 mL（または20 mL）静注，経口摂取可能なら砂糖10〜20 g'},
+  {tno:'2別',tphrase:'インスリン療法の絶対適応，相対適応をチェック',
+   scene:'2型糖尿病の65歳男性，重症肺炎で入院。随時血糖 310 mg/dL。これまで経口薬で治療していた。',
+   q:'鉄則2「インスリン療法の絶対適応，相対適応をチェック」。この患者へのインスリン適応の判断として正しいのはどれか？',
+   type:'single',cor:'B',
+   ch:[
+    {l:'A',x:'2型糖尿病なのでインスリンは不要。経口薬を継続する'},
+    {l:'B',x:'重症感染症は「インスリン療法の相対適応」（重症感染症での急性期血糖管理）。この状況では感染症治療と並行して，インスリンによる血糖コントロール（目標140〜180 mg/dL）が推奨される'},
+    {l:'C',x:'血糖310 mg/dLなのでDKAとして大量インスリンを投与する'},
+    {l:'D',x:'食事が摂れていないのでインスリンは低血糖リスクがあり使わない方がよい'}
+   ],
+   fb:'正解はB。インスリン絶対適応：インスリン依存状態・高血糖性昏睡・重度肝腎障害・全身麻酔手術・糖尿病合併妊娠・静脈栄養時の血糖コントロール。相対適応：重症感染症・経口薬コントロール不能・著明な高血糖・やせ型・栄養状態不良・糖毒性解除目的。急性期の目標血糖は140〜180 mg/dL。',
+   fbt:'鉄則2別：インスリン療法の絶対適応・相対適応をチェック（重症感染症は相対適応）'},
+  {tno:'4',tphrase:'低血糖の治療は50%ブドウ糖液40 mL（または20 mL）静注',
+   scene:'低血糖で補正後，血糖は回復したが15分後に再度低下してきた。患者はスルホニル尿素薬（グリベンクラミド）を内服中。',
+   q:'SU薬による低血糖への対応として正しいのはどれか？',
+   type:'single',cor:'C',
+   ch:[
+    {l:'A',x:'50%ブドウ糖1回投与で完全に改善するので，帰宅させてよい'},
+    {l:'B',x:'SU薬による低血糖でも再発リスクは低い'},
+    {l:'C',x:'SU薬（グリベンクラミド・グリクラジド等）の作用は長時間（12〜24時間以上）持続する→繰り返し低血糖を起こす可能性が高い。ブドウ糖点滴を継続しながら入院管理が必要。自宅での経過観察は危険'},
+    {l:'D',x:'次回からSU薬の量を増やして血糖を安定させる'}
+   ],
+   fb:'正解はC。鉄則4の実践。SU薬（スルホニル尿素薬）の作用時間は長く（グリベンクラミドは最大24時間以上），反復低血糖のリスクが高い。特に高齢者・腎機能低下者では蓄積しやすい。ブドウ糖点滴を継続し，入院管理（少なくとも24時間は観察）が必要。補正後は「なぜ低血糖が起きたか」（食事摂取不良・腎機能低下・不適切な処方）を検索する。',
+   fbt:'鉄則4：低血糖の治療は50%ブドウ糖液40 mL静注（SU薬による低血糖は長時間作用のため入院管理が必要）'},
+  {tno:'5',tphrase:'高血糖緊急症をみたら，ただちに脱水補正とインスリンの持続静注',
+   scene:'1型糖尿病の25歳男性，インスリンを自己中断。嘔気・腹痛・意識混濁。血糖 520 mg/dL，pH 7.10，HCO₃⁻ 8 mEq/L，尿ケトン体（3+），K 5.8 mEq/L。',
+   q:'DKAの治療として最初に行うべきことはどれか？（複数選択）',
+   type:'multi',cor:['A','B','C'],
+   ch:[
+    {l:'A',x:'大量補液を開始する（生食またはリンゲル液 1L/時で最初の2〜4時間。脱水補正が最優先）'},
+    {l:'B',x:'インスリン持続静注を開始する（0.1単位/kg/時。血糖降下速度50〜75 mg/dL/時を目標）'},
+    {l:'C',x:'K補充の準備をする（インスリン投与でKが細胞内に移行し，低K血症を起こす）'},
+    {l:'D',x:'血糖が高いので，まずインスリンを大量に急速静注する（ボーラス投与で即座に下げる）'}
+   ],
+   fb:'A・B・Cが正解。DKAの治療の優先順位：①輸液（脱水補正が最優先，インスリンより先）②インスリン持続静注（0.1U/kg/時）③K補充（初期高K血症でも，インスリン投与でK低下→K<3.5になったら積極的補充）④原因検索（感染症・インスリン自己中断）。Dのボーラス静注は推奨されない（急激な血糖降下→脳浮腫リスク）。',
+   fbt:'鉄則5：高血糖緊急症（DKA/HHS）をみたら，ただちに脱水補正とインスリンの持続静注'},
+  {tno:'3',tphrase:'インスリン投与量は体重(kg)×0.2〜0.3単位',
+   scene:'65歳男性，体重70 kg，腎機能正常，血糖250 mg/dL（中等度インスリン抵抗性）。初めてインスリン療法を開始する。',
+   q:'鉄則3に基づき，1日総インスリン必要量を計算し，適切な量を選べ。',
+   type:'single',cor:'B',
+   ch:[
+    {l:'A',x:'70 kg × 0.1 = 7単位/日（少なすぎる）'},
+    {l:'B',x:'70 kg × 0.2〜0.3 = 14〜21単位/日。腎機能正常・中等度抵抗性なら0.2〜0.3 U/kgが適切'},
+    {l:'C',x:'70 kg × 0.5 = 35単位/日（多すぎる・重篤な低血糖リスク）'},
+    {l:'D',x:'インスリン量は体重と関係なく，血糖値だけで決める'}
+   ],
+   fb:'正解はB。鉄則3の計算式：体重(kg)×0.2〜0.3単位/日。70歳以上・腎機能低下→0.2 U/kg。70歳未満・腎機能正常・中等度抵抗性→0.2〜0.3 U/kg。計算した総量を持効型（30〜50%）と超速効型（50〜70%を3回に分配）に分ける。',
+   fbt:'鉄則3：インスリン投与量は，概ね体重(kg)×0.2〜0.3の量を，超速効型・持効型インスリンに分配して行う'}
+ ]},
+
+{id:'c11',ph:1,icon:'🌙',title:'Ch.11 不眠とせん妄',sub:'薬で眠らせる前に，必ず原因を探せ！',diff:1,
+ tlist:['不眠・せん妄をみたら，まず原因を探す（薬を先に使わない）','せん妄の薬物治療はハロペリドールまたはクエチアピン（少量から）','ベンゾジアゼピン系はせん妄を悪化させることが多い→原則使わない'],
+ qs:[
+  {tno:'1',tphrase:'不眠・せん妄をみたら，まず原因を探す（薬を先に使わない）',
+   scene:'術後2日目の75歳男性，深夜に「帰りたい」と叫び点滴を抜こうとしている。昼間は会話できていた。オピオイド（オキシコドン）・カテーテル留置中。',
+   q:'「まず原因を探す」鉄則1に従い，薬を使う前に確認すべきことをすべて選べ（複数選択）',
+   type:'multi',cor:['A','B','C'],
+   ch:[
+    {l:'A',x:'Bedside血糖測定（低血糖→意識変容）とバイタル確認（低酸素・感染のスクリーニング）'},
+    {l:'B',x:'投薬確認：オピオイド・ベンゾジアゼピン・抗コリン薬など（せん妄を誘発しやすい薬）'},
+    {l:'C',x:'尿閉・便秘・疼痛管理不良・環境因子（騒音・光過多・睡眠不足）の確認'},
+    {l:'D',x:'すぐにハロペリドール5 mgを静注して落ち着かせる'}
+   ],
+   fb:'A・B・Cが正解。D（いきなり薬物鎮静）は鉄則1違反。原因を取らずに薬物だけ使うと転帰が悪化する。せん妄の原因検索（AEIOU TIPS）：低血糖・低酸素・電解質異常・薬剤性・感染症・尿閉・疼痛。これらを確認・対処してから薬物治療を検討する。',
+   fbt:'鉄則1：不眠・せん妄をみたら，まず原因を探す（薬を先に使わない）'},
+  {tno:'1詳細',tphrase:'不眠をみたら5Pに沿って必ず原因を評価',
+   scene:'入院中の54歳男性（肺炎入院，絶食中，セフメタゾール投与中）が「眠れない」と訴えた。',
+   q:'鉄則1「5Pに沿って原因を評価」する。5Pとして正しいのはどれか？',
+   type:'single',cor:'A',
+   ch:[
+    {l:'A',x:'Physical（疼痛・掻痒感・呼吸困難・頻尿など身体的）・Physiological（時差・交代勤務・入院環境など生理学的）・Psychological（不安・ストレスなど心理的）・Psychiatric（うつ病・不安障害など精神医学的）・Pharmacological（ステロイド・利尿薬・βブロッカーなど薬理学的）'},
+    {l:'B',x:'Pain（疼痛）・Pulse（脈拍）・Pressure（血圧）・Pulse oximetry（SpO₂）・Pupils（瞳孔）'},
+    {l:'C',x:'Performance・Pathology・Pharmacology・Psychiatry・Population'},
+    {l:'D',x:'5Pは記憶する必要がない。睡眠薬を処方すれば解決する'}
+   ],
+   fb:'正解はA。5P：Physical（身体的：疼痛・掻痒・呼吸困難・頻尿）・Physiological（生理学的：環境・騒音・時差）・Psychological（心理的：不安・緊張）・Psychiatric（精神科的：うつ・不安障害）・Pharmacological（薬理学的：ステロイド・利尿薬・抗コリン薬・βブロッカー）。本症例では薬剤性（セフメタゾール？）と身体的要因（感染）が考えられる。',
+   fbt:'鉄則1：不眠をみたら5Pに沿って必ず原因を評価'},
+  {tno:'2',tphrase:'睡眠薬は不眠のタイプに応じて投与',
+   scene:'入院中の65歳女性（入眠困難・中途覚醒あり。CO₂貯留リスクなし・肝腎機能正常）。睡眠薬が必要と判断した。',
+   q:'鉄則2「睡眠薬は不眠のタイプに応じて投与」。正しい薬剤選択はどれか？',
+   type:'single',cor:'B',
+   ch:[
+    {l:'A',x:'トリアゾラム（ベンゾジアゼピン系）を第一選択として使用する'},
+    {l:'B',x:'入眠困難にはスボレキサント（ベルソムラ®：オレキシン受容体拮抗薬）またはレンボレキサント（デエビゴ®）が第一選択。中途覚醒には長時間作用型を検討。依存性・筋弛緩作用が少なく転倒リスクが低い'},
+    {l:'C',x:'ニトラゼパム（ベンゾジアゼピン系）を使用する（筋弛緩・翌日の眠気に注意が必要）'},
+    {l:'D',x:'入眠困難も中途覚醒も同じ睡眠薬を使う'}
+   ],
+   fb:'正解はB。鉄則2「睡眠薬は不眠のタイプに応じて投与」。現在の第一選択：スボレキサント（ベルソムラ®）またはレンボレキサント（デエビゴ®）（オレキシン受容体拮抗薬：依存性なし・筋弛緩なし・呼吸抑制少ない）。ラメルテオン（ロゼレム®：メラトニン受容体作動薬）は入眠困難に効果的。ベンゾジアゼピン系（A・C）は依存・転倒リスクが高く，高齢者には極力避ける。',
+   fbt:'鉄則2：睡眠薬は不眠のタイプに応じて投与（第一選択：スボレキサントまたはレンボレキサント）'},
+  {tno:'3',tphrase:'睡眠薬処方の前にCO₂貯留のリスクと肝・腎機能をチェック',
+   scene:'COPD患者（在宅酸素使用中）に睡眠薬の処方を検討している。',
+   q:'鉄則3「CO₂貯留のリスクと肝・腎機能をチェック」。この患者への対応として正しいのはどれか？',
+   type:'single',cor:'C',
+   ch:[
+    {l:'A',x:'COPDでも睡眠薬は全て安全に使える'},
+    {l:'B',x:'ゾルピデム（マイスリー®）を投与する（ベンゾジアゼピン系に比べ安全）'},
+    {l:'C',x:'COPD＋CO₂貯留リスクあり→ベンゾジアゼピン系・非BZP系（ゾルピデムなど）は呼吸抑制のリスクがあり注意。スボレキサント・ラメルテオンは呼吸抑制が少なく相対的に安全。それでも少量から慎重に投与する'},
+    {l:'D',x:'CO₂貯留リスクがあれば睡眠薬は一切禁忌で使えない'}
+   ],
+   fb:'正解はC。鉄則3「CO₂貯留のリスクと肝・腎機能をチェック」。COPD・肥満低換気・睡眠時無呼吸症などCO₂貯留リスクあり→BZP系・非BZP系は呼吸中枢抑制に注意。スボレキサント・ラメルテオンは呼吸抑制が少ない。肝機能低下：多くの睡眠薬は肝代謝→減量が必要。腎機能低下：スボレキサントは比較的安全。',
+   fbt:'鉄則3：睡眠薬処方の前にCO₂貯留のリスクと肝・腎機能をチェック'},
+  {tno:'3',tphrase:'ベンゾジアゼピン系はせん妄を悪化させることが多い→原則使わない',
+   scene:'同じ患者。原因検索・対処を行ったが，興奮が強く薬物治療が必要になった。',
+   q:'鉄則3に基づき，正しい薬物治療の選択はどれか？（複数選択）',
+   type:'multi',cor:['A','B'],
+   ch:[
+    {l:'A',x:'ハロペリドール0.5〜1 mg 経口/IM（少量から開始。高齢者・心疾患に注意）'},
+    {l:'B',x:'クエチアピン12.5〜25 mg 経口（腎機能低下・DLB以外の場合）'},
+    {l:'C',x:'ジアゼパム（ベンゾジアゼピン系）5 mg 静注（鎮静効果が強い）'},
+    {l:'D',x:'ロラゼパム（ベンゾジアゼピン系）をルーチンで使用する'}
+   ],
+   fb:'A・Bが正解。C・D（ベンゾジアゼピン系）は鉄則3「せん妄を悪化させることが多い→原則使わない」。例外：アルコール離脱・ベンゾジアゼピン離脱・てんかん。レビー小体型認知症（DLB）ではハロペリドールも禁忌（錐体外路症状・死亡リスク）→クエチアピンが相対的に安全。',
+   fbt:'鉄則3：ベンゾジアゼピン系はせん妄を悪化させることが多い→原則使わない'},
+  {tno:'4',tphrase:'せん妄を疑ったら見当識，注意力，認知機能障害をチェック',
+   scene:'75歳男性，ICU入室後2日目。「昨日は普通に話せていたのに，今日は違うことを言っている」とナースからコール。',
+   q:'鉄則4「見当識・注意力・認知機能障害をチェック」。CAM（Confusion Assessment Method）を使ったせん妄診断の基準として正しいのはどれか？',
+   type:'single',cor:'B',
+   ch:[
+    {l:'A',x:'CAMは①高齢②認知症既往③ICU入室の3項目で診断する'},
+    {l:'B',x:'CAMの4項目：①急性発症＋変動性（症状が日内で変動する）②注意障害（注意が散漫・話が噛み合わない）③思考散漫（会話がまとまらない）④意識レベル変容（過活動型/低活動型/混合型）。①②に加え③または④が存在すればせん妄と診断'},
+    {l:'C',x:'せん妄は興奮している患者にしか使えない診断基準'},
+    {l:'D',x:'CAMは研究用ツールであり，臨床では使わない'}
+   ],
+   fb:'正解はB。CAM（Confusion Assessment Method）：①急性発症・変動性＋②注意障害に加え，③思考散漫または④意識レベル変容→せん妄診断。低活動型せん妄（ぼーっとしているだけ）は見逃されやすく注意が必要。ICU版はCAM-ICUを使用する（言語表現困難な患者に適用）。',
+   fbt:'鉄則4：せん妄を疑ったら見当識，注意力，認知機能障害をチェック（CAMを活用）'},
+  {tno:'5',tphrase:'せん妄では，薬物治療に加えて，要因を評価して適切に介入',
+   scene:'術後せん妄の70歳男性。原因検索・対処に加えて，非薬物的介入を実施する。',
+   q:'鉄則5「要因を評価して適切に介入」。せん妄の非薬物的介入として正しいのはどれか？（複数選択）',
+   type:'multi',cor:['A','B','C'],
+   ch:[
+    {l:'A',x:'見当識の提供：時計・カレンダー・家族写真を置く。「今日は○月○日，○○病院です」と繰り返し伝える'},
+    {l:'B',x:'昼夜リズムの維持：日中は光を取り込み覚醒を促す。夜間の過度な処置・採血を避ける'},
+    {l:'C',x:'早期離床・リハビリ：ベッド上安静を最小限にし，術翌日から可能な範囲で離床を試みる'},
+    {l:'D',x:'身体拘束は積極的に使用してせん妄の悪化を防ぐ（転倒・抜管の予防になる）'}
+   ],
+   fb:'A・B・Cが正解。せん妄の非薬物的介入（ABCDEF bundle）：早期離床（E）・見当識提供・昼夜リズム・ケアへの家族参加（F）・補聴器・眼鏡の使用（感覚低下の補正）・疼痛管理・不必要なデバイス除去。D（身体拘束）はせん妄を悪化させ，廃用・褥瘡を招くため最後の手段。',
+   fbt:'鉄則5：せん妄では，薬物治療に加えて，要因を評価して適切に介入（非薬物療法：見当識・昼夜リズム・早期離床）'},
+  {tno:'6',tphrase:'特に突然発症のせん妄では，新規病態の合併に注意',
+   scene:'安定していた入院患者が突然（数時間以内に）激しいせん妄を発症した。昨日まで問題なかった。',
+   q:'鉄則6「突然発症のせん妄では新規病態の合併に注意」。この患者で除外すべき新規病態はどれか？（複数選択）',
+   type:'multi',cor:['A','B','C'],
+   ch:[
+    {l:'A',x:'脳血管障害（脳梗塞・硬膜下血腫）：突然発症＋局所神経症状の有無を確認'},
+    {l:'B',x:'感染症の急性悪化（敗血症・肺炎・尿路感染症）：バイタル・血液検査でqSOFAを評価'},
+    {l:'C',x:'心筋梗塞・肺塞栓症などの循環器・呼吸器疾患：12誘導心電図・SpO₂を確認'},
+    {l:'D',x:'突然発症のせん妄でも特別な検索は不要。通常のせん妄として対応する'}
+   ],
+   fb:'A・B・Cが正解。鉄則6「特に突然発症のせん妄では，新規病態の合併に注意」。突発性のせん妄は何か急性の病態が起きているサインの可能性がある。脳血管障害・心筋梗塞・敗血症・肺塞栓・電解質異常・低血糖・薬物中毒など，緊急性の高い疾患を見逃さないようにすることが重要。単純に「せん妄だ」と処理しないこと。',
+   fbt:'鉄則6：特に突然発症のせん妄では，新規病態の合併に注意（脳血管障害・敗血症・心筋梗塞を除外）'}
+ ]},
+
+{id:'c12',ph:1,icon:'🐝',title:'Ch.12 病棟で経験するアレルギー',sub:'I型？ 重症？',diff:2,
+ tlist:['アナフィラキシーを疑ったら，すぐにアドレナリン筋注0.5 mg','アレルギー性の皮疹を疑ったら，まずI型か非I型か区別','抗菌薬アレルギーは交差性に注意'],
+ qs:[
+  {tno:'1',tphrase:'アナフィラキシーを疑ったら，すぐにアドレナリン筋注0.5 mg',
+   scene:'44歳女性，セフォタキシム点滴開始30分後に全身蕁麻疹・呼吸困難が出現。BP 100/58，HR 110，wheeze聴取，SpO₂ 92%。体重55 kg。',
+   q:'鉄則1「アナフィラキシーを疑ったら，すぐにアドレナリン筋注0.5 mg」。正しい投与方法はどれか？',
+   type:'single',cor:'B',
+   ch:[
+    {l:'A',x:'アドレナリン0.5 mgを静脈内投与（IV）する'},
+    {l:'B',x:'アドレナリン0.5 mgを大腿前外側（外側広筋）に筋肉注射（IM）する。IV（静脈注射）は心室細動のリスクがある'},
+    {l:'C',x:'まずポラキシン（抗ヒスタミン薬）を静注してから，効果を見てアドレナリンを検討する'},
+    {l:'D',x:'ステロイドを先に投与して，5〜10分後に効果がなければアドレナリン'}
+   ],
+   fb:'正解はB。アドレナリン投与経路は筋注（IM：大腿前外側）が原則。静注（A）は不整脈・高血圧クリーゼの危険がある（ICU管理下で点滴静注は許容されることもあるが，筋注がゴールドスタンダード）。抗ヒスタミン薬・ステロイド（C・D）はアナフィラキシーの第一選択ではない。アドレナリンのみに即効性がある。',
+   fbt:'鉄則1：アナフィラキシーを疑ったら，すぐにアドレナリン筋注0.5 mg（大腿前外側に）'},
+  {tno:'アナフィラキシー後管理',tphrase:'二相性アナフィラキシーに注意',
+   scene:'同じ患者。アドレナリン筋注後，BP 115/72，SpO₂ 98%に改善した。患者は「もう楽になったので帰りたい」と言っている。',
+   q:'帰宅させてよいか？正しい対応はどれか？（複数選択）',
+   type:'multi',cor:['A','B'],
+   ch:[
+    {l:'A',x:'二相性アナフィラキシー（改善後1〜48時間以内に再燃）のリスクがあるため，最低4〜6時間は経過観察する'},
+    {l:'B',x:'退院時にエピペン®の処方と自己注射の指導を行う'},
+    {l:'C',x:'症状が消えればすぐ帰宅させてよい（再燃のリスクはない）'},
+    {l:'D',x:'今後アドレナリンは使用禁忌とする'}
+   ],
+   fb:'A・Bが正解。C（即帰宅）は誤り。二相性アナフィラキシー（biphasic anaphylaxis）：初回症状改善後1〜48時間（多くは6〜12時間以内）に再燃する。そのため最低4〜6時間の経過観察が必要。退院時のエピペン®（0.3 mg）処方と自己注射指導は必須。アドレナリンは今後も使う（D誤り）。',
+   fbt:'鉄則1補足：アドレナリン投与後も二相性アナフィラキシーに備え4〜6時間経過観察する'},
+  {tno:'2',tphrase:'アレルギー性の皮疹を疑ったら，まずI型か非I型か区別',
+   scene:'薬剤投与後に皮疹が出現した患者。どちらの型かを判断する。',
+   q:'I型アレルギー（即時型）と非I型アレルギーの鑑別として正しいのはどれか？',
+   type:'single',cor:'B',
+   ch:[
+    {l:'A',x:'I型：数日後に発症，固定疹・湿疹様。治療：ステロイド軟膏のみ'},
+    {l:'B',x:'I型（即時型・IgE介在）：投与後数分〜1時間以内，蕁麻疹・血管性浮腫・アナフィラキシー→アドレナリン・抗ヒスタミン薬が必要。非I型（遅延型）：数日〜数週後，固定疹・多形紅斑・SJS→被疑薬中止，重症ならステロイド'},
+    {l:'C',x:'I型と非I型の区別は治療方針に影響しない'},
+    {l:'D',x:'皮疹の大きさだけで判断できる'}
+   ],
+   fb:'正解はB。鉄則2「アレルギー性の皮疹を疑ったら，まずI型か非I型か区別」。I型（即時型）：IgE介在，数分〜1時間，蕁麻疹・血管性浮腫・アナフィラキシー→アドレナリン・抗ヒスタミン薬。非I型（遅延型・IV型など）：数日後，固定疹・多形紅斑→被疑薬中止。両者の区別が治療選択の分岐点になる。',
+   fbt:'鉄則2：アレルギー性の皮疹を疑ったら，まずI型か非I型か区別'},
+  {tno:'3',tphrase:'抗菌薬アレルギーは交差性に注意',
+   scene:'ペニシリンアレルギー（蕁麻疹）の既往がある患者にグラム陰性桿菌感染の治療が必要。セフェム系が第一選択だが使えるか？',
+   q:'鉄則3「抗菌薬アレルギーは交差性に注意」。正しい対応はどれか？',
+   type:'single',cor:'C',
+   ch:[
+    {l:'A',x:'ペニシリンアレルギーがあれば全βラクタム系（セフェム・カルバペネム）は完全に禁忌'},
+    {l:'B',x:'交差性は100%なのでセフェム系は絶対に使えない'},
+    {l:'C',x:'ペニシリンでのアナフィラキシー既往でなければ，側鎖の異なる第3世代以降セフェム（交差反応2〜3%）を注意しながら使えることが多い。アナフィラキシー既往なら代替薬（アミノグリコシド・キノロン）を検討。「ペニシリンアレルギー」の多くは真のIgEアレルギーではなく薬剤不耐性'},
+    {l:'D',x:'ペニシリンアレルギーはほぼ偽物なのでそのままセフェム系を使う'}
+   ],
+   fb:'正解はC。鉄則3「抗菌薬アレルギーは交差性に注意」。ペニシリン-セフェム交差反応：第1世代で5〜16%，第3世代で2〜3%。アナフィラキシー既往なら全βラクタム回避が原則。蕁麻疹程度なら側鎖の異なるセフェム（第3世代）を慎重使用できることが多い。「ペニシリンアレルギー」を申告する患者の90%以上は皮膚テスト陰性という報告がある。',
+   fbt:'鉄則3：抗菌薬アレルギーは交差性に注意（アナフィラキシー既往か否か，側鎖の類似性を確認）'},
+  {tno:'4',tphrase:'非I型アレルギーでは，全身症状と皮疹のパターン（特に粘膜疹）で重症度を評価',
+   scene:'NSAIDs内服10日後に全身紅斑・ターゲット状皮疹・口腔粘膜びらんが出現した24歳男性。体温38.4°C，倦怠感強い。',
+   q:'この患者で疑うべき重症薬疹はどれか？',
+   type:'single',cor:'B',
+   ch:[
+    {l:'A',x:'薬剤性蕁麻疹（I型）：抗ヒスタミン薬を投与して経過観察'},
+    {l:'B',x:'Stevens-Johnson症候群（SJS）：多形紅斑型皮疹＋粘膜疹＋全身症状→被疑薬を全て直ちに中止し，眼科・皮膚科に緊急コンサルトする'},
+    {l:'C',x:'アナフィラキシー（I型）：アドレナリン筋注が最優先'},
+    {l:'D',x:'接触性皮膚炎：外用ステロイドで対応'}
+   ],
+   fb:'正解はB。鉄則4「非I型アレルギーでは，全身症状と皮疹のパターン（特に粘膜疹）で重症度を評価」。重症薬疹：SJS（体表面積<10%剥離＋粘膜疹）・TEN（>30%）・DIHS（発症まで数週，内臓障害）・AGEP（小膿疱）。全身症状（発熱・倦怠感）＋粘膜疹があれば重症薬疹を疑い，被疑薬を全中止してただちに専門科コンサルトする。',
+   fbt:'鉄則4：非I型アレルギーでは，全身症状（発熱，倦怠感）と皮疹のパターン（特に粘膜疹）で重症度を評価（SJS/TEN/DIHSを見逃すな）'}
+ ]},
+
+// ════════════════════════════
+// II. 入院編
+// ════════════════════════════
+{id:'c14',ph:2,icon:'🌬️',title:'Ch.14 肺炎',sub:'重症度を判定し，適切な場で治療せよ！',diff:2,
+ tlist:['肺炎の重症度はA-DROPで判定する（0：外来，1〜2：入院，3：重症入院，4〜5：ICU検討）','CAPの経験的抗菌薬はβラクタム系＋マクロライド系の2剤（非定型病原体カバー）','レジオネラを疑ったらニューキノロン（レボフロキサシン）を必ず含める'],
+ qs:[
+  {tno:'1',tphrase:'肺炎の重症度はA-DROPで判定する',
+   scene:'70歳男性，喫煙歴あり。38.9°C，咳嗽・膿性痰。BP 104/68，RR 22，SpO₂ 90%（室内気），BUN 24 mg/dL，意識清明。',
+   q:'A-DROPスコアを正しく計算し，治療の場を選べ。A-DROP各項目の基準と本症例の得点は？',
+   type:'single',cor:'A',
+   ch:[
+    {l:'A',x:'A（男性70歳以上→+1）・D（BUN 24≥21→+1）・R（SpO₂ 90%≤90%→+1）・O（清明→0）・P（BP104>90→0）＝3点 → 重症：入院加療（ICUも検討）'},
+    {l:'B',x:'A（+1）・D（+0）・R（+0）・O（+0）・P（+0）＝1点 → 外来治療'},
+    {l:'C',x:'全項目を満たすので5点 → ICU入室（強制）'},
+    {l:'D',x:'A-DROPよりもCTで重症度を判断する'}
+   ],
+   fb:'正解はA。A-DROP：A（男性70/女性75歳以上）・D（BUN≥21 mg/dL または脱水）・R（SpO₂≤90% または PaO₂≤60 Torr）・O（意識障害）・P（収縮期BP≤90 mmHg）。各1点，合計：0点＝外来，1〜2点＝入院，3点＝重症入院，4〜5点＝超重症（ICU）。',
+   fbt:'鉄則1：肺炎の重症度はA-DROPで判定する'},
+  {tno:'2',tphrase:'CAPの経験的抗菌薬はβラクタム系＋マクロライド系',
+   scene:'同じ患者。入院・重症として治療を開始する。',
+   q:'入院・中等症〜重症の市中肺炎（CAP）に対する正しい経験的抗菌薬を選べ。',
+   type:'single',cor:'B',
+   ch:[
+    {l:'A',x:'バンコマイシン単剤（MRSAを最初からカバー）'},
+    {l:'B',x:'セフトリアキソン（CTRX）2 g IV + アジスロマイシン500 mg IV（βラクタム＋マクロライドで肺炎球菌＋非定型病原体をカバー）'},
+    {l:'C',x:'アモキシシリン経口単剤'},
+    {l:'D',x:'メロペネム＋バンコマイシン（広域を選べば安全）'}
+   ],
+   fb:'正解はB。CAPの経験的治療：βラクタム系（CTRX：肺炎球菌・インフルエンザ菌をカバー）＋マクロライド系（アジスロマイシン：マイコプラズマ・クラミジア・レジオネラ＝非定型病原体をカバー）。鉄則2「βラクタム系＋マクロライド系の2剤」。バンコマイシン（A）はMRSA肺炎疑い時のみ追加。',
+   fbt:'鉄則2：CAPの経験的抗菌薬はβラクタム系＋マクロライド系の2剤（非定型病原体カバー）'},
+  {tno:'3',tphrase:'レジオネラを疑ったらニューキノロン（レボフロキサシン）を必ず含める',
+   scene:'58歳男性，ホテル滞在後から発熱・呼吸困難。低Na血症・肝機能異常・CK上昇あり。胸部X線で広範な浸潤影。β-ラクタム＋マクロライド開始後も改善乏しい。',
+   q:'レジオネラ肺炎を疑った。鉄則3「レジオネラにはニューキノロンを必ず含める」に基づく正しい対応はどれか？',
+   type:'single',cor:'B',
+   ch:[
+    {l:'A',x:'現在の治療（CTRX＋アジスロマイシン）で十分。様子をみる'},
+    {l:'B',x:'レジオネラ肺炎を疑い：①尿中レジオネラ抗原検査（迅速診断）を施行②レボフロキサシン（クラビット®）500 mg/日を追加（または変更）する。レジオネラにはβ-ラクタム系は無効'},
+    {l:'C',x:'MRSAカバーとしてバンコマイシンを追加する'},
+    {l:'D',x:'レジオネラはホテルでしか感染しないので，今回は違う'}
+   ],
+   fb:'正解はB。鉄則3「レジオネラを疑ったらニューキノロン（レボフロキサシン）を必ず含める」。レジオネラは細胞内寄生菌→βラクタム系は無効。有効薬：レボフロキサシン（第一選択）またはアジスロマイシン。感染リスク：ホテル・温泉・病院・循環型風呂などの水系。診断：尿中レジオネラ抗原（L. pneumophila血清型1のみ検出，感度70〜80%）。予後不良（致死率15〜20%）で疑えばすぐ治療開始。',
+   fbt:'鉄則3：レジオネラを疑ったらニューキノロン（レボフロキサシン）を必ず含める（βラクタム系は無効）'},
+  {tno:'4',tphrase:'肺炎の治療効果は72時間で判定する',
+   scene:'市中肺炎で入院し，CTRX＋アジスロマイシンを開始した。2日目に「まだ熱がある」と担当医が抗菌薬変更を検討している。',
+   q:'開始2日目での抗菌薬変更は適切か？',
+   type:'single',cor:'B',
+   ch:[
+    {l:'A',x:'2日目で熱が続いているのでより広域の抗菌薬に変更する'},
+    {l:'B',x:'肺炎の治療効果は72時間（3日目）で判定するのが原則。2日目では早すぎる。72時間後に①発熱②呼吸数③SpO₂④WBC⑤CRPを再評価し，改善傾向がなければ培養結果を確認して抗菌薬変更を検討する'},
+    {l:'C',x:'1週間様子をみてから効果判定する'},
+    {l:'D',x:'体温が37.5°Cを下回るまで毎日抗菌薬を変更してよい'}
+   ],
+   fb:'正解はB。肺炎の効果判定は72時間（3日目）が原則。抗菌薬開始後24〜48時間では，適切な治療でも発熱・炎症反応が続くことがある。72時間後に臨床的改善（解熱・呼吸改善・白血球・CRP低下傾向）がなければ：①培養感受性の確認②非典型病原体・ウイルス性肺炎の可能性③免疫不全・悪性腫瘍の合併を検索する。',
+   fbt:'鉄則4：肺炎の治療効果は72時間後に判定（抗菌薬変更はその後に検討）'}
+ ]},
+
+{id:'c19',ph:2,icon:'🧠',title:'Ch.19 脳梗塞',sub:'Time is brain！tPA投与の適応を素早く判断する',diff:3,
+ tlist:['脳卒中を疑ったらFAST（Face・Arm・Speech・Time）で評価する','tPAの適応は発症4.5時間以内，禁忌を確認し神経内科・脳外科に緊急コールする','急性期の血圧管理：tPA前は185/110 mmHg未満，tPA後は180/105 mmHg未満','脳梗塞急性期に低血糖を除外する（低血糖で脳梗塞様症状が出ることがある）'],
+ qs:[
+  {tno:'2',tphrase:'tPAの適応：発症4.5時間以内，禁忌を確認し緊急コールする',
+   scene:'72歳女性，右片麻痺・失語が突然出現。家族が9時に発見，前夜23時に健常確認済み（最終健常確認から10時間経過）。NIHSS 14点，頭部CT出血なし。',
+   q:'この患者にtPA（アルテプラーゼ）を投与できるか？',
+   type:'single',cor:'B',
+   ch:[
+    {l:'A',x:'NIHSS 14点なので重症すぎてtPAは使えない'},
+    {l:'B',x:'最終健常確認から10時間経過しているため，発症4.5時間以内のtPAの適応外。ただしMRI（DWI/FLAIR mismatch）で適応を再評価し，機械的血栓回収術（MT）の適応を検討する（発症24時間以内）'},
+    {l:'C',x:'発症時刻が不明でも全例にtPAを投与してよい'},
+    {l:'D',x:'高齢なのでtPAは禁忌'}
+   ],
+   fb:'正解はB。tPA適応の最重要基準：発症4.5時間以内（または最終健常確認から4.5時間以内）。本症例は最終健常確認から10時間で適応外。ただしwake-up strokeやDWI/FLAIR mismatch症例では発症24時間以内の機械的血栓回収術（MT）が適応となる可能性がある（DAWN・DEFUSE3試験）。',
+   fbt:'鉄則2：tPAの適応は発症4.5時間以内，禁忌を確認し神経内科・脳外科に緊急コールする'},
+  {tno:'4',tphrase:'脳梗塞急性期に低血糖を除外する',
+   scene:'脳梗塞様症状で来院した75歳男性。インスリン治療中。片麻痺・失語あり。',
+   q:'脳梗塞の精査を進める前に，必ず確認すべきことは何か？',
+   type:'single',cor:'A',
+   ch:[
+    {l:'A',x:'血糖を測定する（低血糖でも片麻痺・失語様症状が出ることがある。治療すれば即改善する）'},
+    {l:'B',x:'すぐに頭部CTを撮影する（血糖測定より先に）'},
+    {l:'C',x:'MRIを予約してから対応する'},
+    {l:'D',x:'tPAの同意書を先にもらう'}
+   ],
+   fb:'正解はA。鉄則4「脳梗塞急性期に低血糖を除外する」。低血糖（特に糖尿病患者）は片麻痺・失語・意識障害など脳梗塞と同じ症状を呈することがある。50%ブドウ糖液投与で劇的に改善する。血糖測定はベッドサイドで30秒でできる→CTより先に確認する。',
+   fbt:'鉄則4：脳梗塞急性期に低血糖を除外する（低血糖で脳梗塞様症状が出ることがある）'},
+  {tno:'1',tphrase:'脳卒中を疑ったらFAST（Face・Arm・Speech・Time）で評価する',
+   scene:'「家族が急に顔が歪んで，言葉が出なくなった」と救急要請が来た。',
+   q:'FASTスクリーニングの内容と「T」の最重要な意味はどれか？',
+   type:'single',cor:'B',
+   ch:[
+    {l:'A',x:'F＝発熱，A＝腕の疼痛，S＝SpO₂低下，T＝治療（Treatment）開始'},
+    {l:'B',x:'F（Face：顔の歪み）・A（Arm：腕が上がらない）・S（Speech：言葉が出ない・ろれつが回らない）・T（Time：発症時刻を正確に記録する→tPA 4.5時間以内，機械的血栓回収24時間以内の判断に直結）'},
+    {l:'C',x:'FASTは家族向けの教育ツールで，医療者には不要'},
+    {l:'D',x:'3項目でも陽性があれば全例tPAを投与する'}
+   ],
+   fb:'正解はB。FAST：Face・Arm・Speech・Time（発症時刻！）。Tが最重要：tPA（組織プラスミノゲン活性化因子）の適応は発症4.5時間以内，機械的血栓回収は最終健常確認から24時間以内。「最後に普通だった時刻（last known well）」を患者・家族に必ず確認する。',
+   fbt:'鉄則1：脳卒中を疑ったらFAST（Face・Arm・Speech・Time）で評価する（Tは発症時刻確認が最重要）'},
+  {tno:'3',tphrase:'tPA前は収縮期BP<185，後は<180 mmHgを維持',
+   scene:'急性期脳梗塞，tPA投与を検討中。来院時収縮期BP 205 mmHg。',
+   q:'tPA前後の血圧管理として正しいのはどれか？',
+   type:'single',cor:'C',
+   ch:[
+    {l:'A',x:'脳梗塞急性期は血圧を下げると脳灌流が低下するので，tPAを投与してもしなくても降圧しない'},
+    {l:'B',x:'tPA前後とも収縮期BP<140 mmHgに積極的降圧する'},
+    {l:'C',x:'tPA前：収縮期BP<185 mmHg（拡張期<110 mmHg）に降圧してからtPA投与。tPA後24時間：収縮期BP<180 mmHg・拡張期<105 mmHgを維持（出血性変換予防）。降圧薬：ニカルジピン（ペルジピン®）静注が選択肢'},
+    {l:'D',x:'血圧管理はtPA投与判断に無関係'}
+   ],
+   fb:'正解はC。tPA前は収縮期BP<185/拡張期<110 mmHgを確認してから投与。投与後24時間は<180/105 mmHgを維持（急激な血圧上昇で脳出血リスク）。なおtPA非適応例では，収縮期>220 mmHgや拡張期>120 mmHg以外では急性期の過度な降圧は行わない（虚血拡大リスク）。',
+   fbt:'鉄則3：脳梗塞急性期血圧管理（tPA前：収縮期<185 mmHg，tPA後24h：<180 mmHg維持）'}
+ ]},
+
+// ════════════════════════════
+// III. 病棟管理編
+// ════════════════════════════
+{id:'c36',ph:3,icon:'🔬',title:'Ch.36 動脈血液ガス検査',sub:'7ステップで確実に解釈せよ！',diff:3,
+ tlist:['ABGは7ステップで解釈する','AG＝Na－（Cl＋HCO₃⁻），正常12±2','COPD急性増悪でpH<7.35＋PaCO₂上昇→NPPVの適応'],
+ qs:[
+  {tno:'2',tphrase:'AG＝Na－（Cl＋HCO₃⁻），正常12±2',
+   scene:'DKA疑いの患者。Na 132 mEq/L，Cl 90 mEq/L，HCO₃⁻ 8 mEq/L，pH 7.18，血糖524 mg/dL。',
+   q:'AGを計算し，開大しているかどうかを判断せよ。',
+   type:'single',cor:'A',
+   ch:[
+    {l:'A',x:'AG＝132－(90＋8)＝34 → AG開大（正常12±2）。AG開大代謝性アシドーシス → DKA（ケトアシドーシス）と一致'},
+    {l:'B',x:'AG＝132＋90－8＝214 → 計算方法が間違い'},
+    {l:'C',x:'AG＝132－90－8＝34 だが，これは正常範囲内'},
+    {l:'D',x:'AGは血糖が高くないと計算できない'}
+   ],
+   fb:'正解はA。AG＝Na－(Cl＋HCO₃⁻)＝132－(90＋8)＝34 mmol/L（正常12±2）→AG開大。AG開大代謝性アシドーシスの鑑別：MUDPILES（Methanol・Uremia・DKA・Propylene glycol・Isoniazid・Lactic acidosis・Ethanol・Salicylates）。本症例は血糖524＋ケトン体→DKA。',
+   fbt:'鉄則：AG＝Na－（Cl＋HCO₃⁻），正常12±2'},
+  {tno:'1',tphrase:'ABGは7ステップで解釈する',
+   scene:'SpO₂低下の患者のABG結果：pH 7.48，PaCO₂ 28 mmHg，HCO₃⁻ 20 mEq/L，PaO₂ 82 mmHg（室内気）',
+   q:'7ステップで解釈した場合，このABGの正しい評価はどれか？',
+   type:'single',cor:'A',
+   ch:[
+    {l:'A',x:'①pH 7.48→アルカローシス②PaCO₂ 28↓→呼吸性アルカローシスがプライマリー③HCO₃⁻ 20（急性代償式：HCO₃⁻＝24-2×（40-PaCO₂）/10→20は適切）④代償は適切⑤PaO₂ 82→酸素化は正常（室内気のPaO₂正常値>80）⑥A-a gradient確認⑦臨床：過換気（PE・不安・発熱・疼痛など）を検索'},
+    {l:'B',x:'代謝性アルカローシス（pH↑・HCO₃⁻↑）→嘔吐後など'},
+    {l:'C',x:'正常pH（7.35〜7.45）なので酸塩基平衡は正常'},
+    {l:'D',x:'呼吸性アシドーシス（pH↓・PaCO₂↑）'}
+   ],
+   fb:'正解はA。7ステップ：①pH 7.48→アルカローシス②PaCO₂ 28↓→プライマリーは呼吸性アルカローシス③HCO₃⁻ 20→急性代償（1 mEq/L per 10 mmHg PaCO₂低下：40→28=12↓→HCO₃⁻ 24-2.4×1.2=21.1：ほぼ適切）④代償は適切→単純性呼吸性アルカローシス⑤PaO₂ 82→正常⑥臨床：原因（PE・発熱・疼痛・不安・肝不全・敗血症）を検索。',
+   fbt:'鉄則1：ABGは7ステップで解釈する（①pH→②プライマリー→③代償→④A-a gradient→⑤酸素化→⑥臨床判断）'},
+  {tno:'代償計算',tphrase:'呼吸性アシドーシスの代償計算（急性vs慢性）',
+   scene:'COPD急性増悪のABG：pH 7.32，PaCO₂ 58 mmHg（普段は48 mmHg），HCO₃⁻ 28 mEq/L。',
+   q:'急性増悪分（PaCO₂ 48→58：+10 mmHg）の代償として期待されるHCO₃⁻の変化は？',
+   type:'single',cor:'B',
+   ch:[
+    {l:'A',x:'急性代償：3.5 mEq/L上昇（慢性代償の公式）'},
+    {l:'B',x:'急性代償：PaCO₂ 10 mmHg上昇で HCO₃⁻ は1 mEq/L上昇→10 mmHg増加なら+1 mEq/L。慢性代償：PaCO₂ 10 mmHg上昇で HCO₃⁻ は3.5 mEq/L上昇。本症例のHCO₃⁻ 28は慢性COPDのベースラインに相当'},
+    {l:'C',x:'代償は全く起こらないはず'},
+    {l:'D',x:'急性でも慢性でも同じ計算式を使う'}
+   ],
+   fb:'正解はB。呼吸性アシドーシスの代償：急性（数時間以内）：HCO₃⁻ +1 mEq/L per PaCO₂ +10 mmHg。慢性（数日〜）：HCO₃⁻ +3.5 mEq/L per PaCO₂ +10 mmHg。本症例：普段のPaCO₂ 48（慢性COPDのベース）→HCO₃⁻ 28は慢性代償の結果。急性増悪分（PaCO₂ +10）の急性代償：+1 mEq/L→期待HCO₃⁻ 29。実際28≒29：混合性はなく，適切な代償。',
+   fbt:'呼吸性アシドーシスの代償：急性→HCO₃⁻ +1 per PaCO₂ +10 mmHg，慢性→HCO₃⁻ +3.5 per PaCO₂ +10 mmHg'},
+  {tno:'3',tphrase:'COPD急性増悪でpH<7.35＋PaCO₂上昇→NPPV適応',
+   scene:'COPD急性増悪の患者。ABG：pH 7.29，PaCO₂ 72 mmHg，HCO₃⁻ 32，PaO₂ 48 mmHg（室内気）。SpO₂ 84%。',
+   q:'このABGの解釈と，次にとるべき行動はどれか？',
+   type:'single',cor:'B',
+   ch:[
+    {l:'A',x:'代謝性アシドーシスなので重炭酸ナトリウムを投与する'},
+    {l:'B',x:'呼吸性アシドーシス（pH↓・PaCO₂↑）＋代償（HCO₃⁻↑）→COPD急性増悪のII型呼吸不全。pH<7.35＋PaCO₂上昇→NPPVの適応を考慮。低流量酸素（目標SpO₂ 88〜92%）＋SABA・SAMA吸入＋ステロイドも並行して行う'},
+    {l:'C',x:'PaCO₂が高いので即座に気管挿管する'},
+    {l:'D',x:'酸素10 L/分で高流量投与してSpO₂を95%以上にする'}
+   ],
+   fb:'正解はB。pH 7.29（低い）＋PaCO₂ 72↑→呼吸性アシドーシス。HCO₃⁻ 32↑→代謝性代償（慢性COPD）。pH<7.35＋CO₂貯留→NPPVの適応。高流量酸素（D）はCO₂ナルコーシスを招く。NPPV設定：IPAP 12〜20，EPAP 4〜8 cmH₂O。1〜2時間後にABG再検で効果判定。',
+   fbt:'鉄則：COPD急性増悪でpH<7.35＋PaCO₂上昇→NPPVの適応を考慮する'}
+ ]},
+
+{id:'c37',ph:3,icon:'💊',title:'Ch.37 ステロイドの使用法',sub:'副腎クリーゼを見逃すな！',diff:2,
+ tlist:['長期ステロイド（プレドニゾロン換算5 mg/日以上を4週間以上）はHPA軸を抑制する','ストレス下（手術・感染症・外傷等）では副腎クリーゼのリスクがある','副腎クリーゼを疑ったら，ヒドロコルチゾン（ソル・コーテフ®）50〜100 mgをすみやかに投与する'],
+ qs:[
+  {tno:'3',tphrase:'副腎クリーゼを疑ったら，ヒドロコルチゾン50〜100 mgをすみやかに投与する',
+   scene:'関節リウマチでプレドニゾロン15 mg/日を3年間内服中の60歳女性。発熱・嘔吐が続き，BP 86/54 mmHg，HR 104。',
+   q:'副腎クリーゼを疑った。鉄則に基づき正しい初期治療を選べ。',
+   type:'single',cor:'B',
+   ch:[
+    {l:'A',x:'感染症と考え，ステロイドを中止して抗菌薬のみ投与する'},
+    {l:'B',x:'副腎クリーゼを疑い，ヒドロコルチゾン（ソル・コーテフ®）100 mg を静注する（同時に生食急速投与でショック管理）。感染症が疑われる場合でも，この1回の投与が感染症予後を悪化させることは通常ない'},
+    {l:'C',x:'ノルアドレナリンを先に開始して血圧を上げる'},
+    {l:'D',x:'ステロイドの量は変えず，輸液のみで様子を見る'}
+   ],
+   fb:'正解はB。鉄則3「副腎クリーゼを疑ったらヒドロコルチゾン50〜100 mg をすみやかに投与する」。長期ステロイド（プレドニゾロン換算≥5 mg/日を4週間以上）→HPA軸抑制→感染症などのストレスで自力でコルチゾールを産生できない→低血圧・嘔吐・倦怠感。ステロイドを中止（A）すると悪化する。',
+   fbt:'鉄則3：副腎クリーゼを疑ったら，ヒドロコルチゾン（ソル・コーテフ®）50〜100 mgをすみやかに投与する'},
+  {tno:'1〜2',tphrase:'長期ステロイドはHPA軸を抑制する。ストレス下ではステロイドカバーを',
+   scene:'プレドニゾロン10 mg/日を2ヶ月内服中の55歳女性に，全身麻酔下の待機手術（中等度侵襲）が予定されている。',
+   q:'周術期のステロイドカバーとして正しいのはどれか？',
+   type:'single',cor:'B',
+   ch:[
+    {l:'A',x:'ステロイドを内服しているので，術中に低血圧が起きるまで何も追加しない'},
+    {l:'B',x:'HPA軸が抑制されている可能性があるため，周術期ストレスカバーが必要。目安：中等度侵襲手術（腹腔鏡下・関節置換等）→手術当日ヒドロコルチゾン50 mg静注（麻酔導入時）＋術後24時間まで25 mg 8時間毎。通常の内服量を含む（プレドニゾロン10 mg/日は継続）'},
+    {l:'C',x:'ステロイドを使っていれば副腎機能は正常なので，周術期カバーは不要'},
+    {l:'D',x:'プレドニゾロン10 mgは少量なのでHPA軸抑制は起こらない'}
+   ],
+   fb:'正解はB。プレドニゾロン換算≥5 mg/日を3〜4週間以上使用すると，HPA軸抑制のリスクが高まる（プレドニゾロン5 mg/日＝生理的コルチゾール産生に相当）。手術・感染症・外傷などのストレス下では，通常の3〜10倍のコルチゾールが必要→自力産生できない→副腎クリーゼ。周術期はストレスの度合いに応じてヒドロコルチゾンを追加する。',
+   fbt:'鉄則1〜2：長期ステロイド使用者はHPA軸が抑制されている→手術・感染症などのストレス下ではステロイドカバーを忘れずに'},
+  {tno:'長期副作用',tphrase:'長期ステロイドの副作用予防を忘れずに',
+   scene:'プレドニゾロン10 mg/日以上を3ヶ月以上使用予定の患者。長期副作用の予防を検討する。',
+   q:'長期ステロイドの副作用予防として正しいものをすべて選べ（複数選択）',
+   type:'multi',cor:['A','B','C'],
+   ch:[
+    {l:'A',x:'骨粗鬆症予防：Ca（600 mg/日）＋活性化ビタミンD（エルデカルシトール等）を必ず処方。骨折リスク高ければビスホスホネートを追加'},
+    {l:'B',x:'PCP（ニューモシスティス肺炎）予防：ST合剤（バクタ®）1錠/日（プレドニゾロン>20 mg/日かつ免疫抑制状態の場合）'},
+    {l:'C',x:'高血糖のモニタリング：定期的な血糖測定（ステロイド糖尿病の新規発症・悪化に注意）'},
+    {l:'D',x:'副作用がないので何も予防しなくてよい'}
+   ],
+   fb:'A・B・Cが正解。長期ステロイドの主要副作用予防：①骨粗鬆症（Ca＋VitD必須，ビスホスホネート適宜）②PCP（ST合剤：プレドニゾロン>20 mg/日＋免疫抑制）③血糖上昇（モニタリング）④消化性潰瘍（PPI：NSAIDs併用時は必須）⑤感染リスク（ワクチン接種推奨）。',
+   fbt:'鉄則補足：長期ステロイドの投与時は骨粗鬆症・PCP・血糖上昇の予防を忘れずに'}
+ ]},
+
+{id:'c38',ph:3,icon:'🧬',title:'Ch.38 抗菌薬の使い方（総論）',sub:'De-escalation・PK/PDを理解せよ',diff:3,
+ tlist:['抗菌薬は培養を取ってから開始する（敗血症は1時間以内）','培養感受性が判明したらde-escalation（狭域化）する','βラクタム系は時間依存性→分割投与で%TAMを最大化する','アミノグリコシド系は濃度依存性→1日1回大量投与でCmax/MICを最大化する'],
+ qs:[
+  {tno:'2',tphrase:'培養感受性が判明したらde-escalation（狭域化）する',
+   scene:'市中肺炎でCTRX＋アジスロマイシン開始3日後，喀痰培養から肺炎球菌（ペニシリン感受性：MIC≤0.06 μg/mL）が検出。患者は臨床的に改善，経口摂取可能。',
+   q:'鉄則2「de-escalation」を実践する。正しい対応はどれか？',
+   type:'single',cor:'B',
+   ch:[
+    {l:'A',x:'「念のため」CTRX＋アジスロマイシンをそのまま2週間継続する'},
+    {l:'B',x:'感受性に基づきde-escalation：アモキシシリン500 mg 経口 3回/日（またはCTRX継続）に切り替え，5〜7日間で治療完了を目指す'},
+    {l:'C',x:'バンコマイシンを追加して万全を期す'},
+    {l:'D',x:'培養が出たので抗菌薬を全て中止する'}
+   ],
+   fb:'正解はB。De-escalation（狭域化）は抗菌薬スチュワードシップの中心原則。感受性が判明したら，最も狭域で有効な抗菌薬に変更することで，耐性菌出現・副作用・コストを低減する。肺炎球菌（ペニシリン感受性）→アモキシシリン経口は理想的なde-escalation。CAP治療期間：5〜7日が標準。',
+   fbt:'鉄則2：培養感受性が判明したらde-escalation（狭域化）する'},
+  {tno:'1',tphrase:'抗菌薬は培養を取ってから開始する（敗血症は1時間以内）',
+   scene:'発熱・血圧低下で搬入。敗血症を疑い広域抗菌薬を開始しようとしたところ，ナースが「先に培養を採りますか？」と聞いてきた。',
+   q:'鉄則1「抗菌薬は培養を取ってから開始する」の正しい運用はどれか？',
+   type:'single',cor:'C',
+   ch:[
+    {l:'A',x:'培養は抗菌薬開始後でも陽性になるので，まず抗菌薬を投与してから培養を採る'},
+    {l:'B',x:'培養の結果（24〜48時間後）が出るまで抗菌薬投与を待つ'},
+    {l:'C',x:'血液培養2セット（好気・嫌気ボトル各1本）を採取してから抗菌薬を開始する。ただし敗血症性ショックでは培養採取に10分以上かけない→採取後すみやかに抗菌薬投与（1時間以内目標）'},
+    {l:'D',x:'血液培養は不要。尿培養だけで十分'}
+   ],
+   fb:'正解はC。「培養を取ってから開始する」が原則だが，敗血症では抗菌薬1時間以内投与が優先される。血液培養2セット（2箇所から採血：感度90〜95%）を迅速に採取し，10分以内に完了させて抗菌薬へ。培養なしに抗菌薬を開始すると，de-escalationが困難になり，耐性菌選択や過剰治療につながる。',
+   fbt:'鉄則1：抗菌薬は培養を取ってから開始する（敗血症では採取後すみやかに1時間以内投与）'},
+  {tno:'3〜4',tphrase:'βラクタム系：時間依存性→分割投与　アミノグリコシド系：濃度依存性→1日1回',
+   scene:'PK/PD理論に基づいて抗菌薬の投与方法を選択する場面。',
+   q:'βラクタム系とアミノグリコシド系の正しい投与方法の組み合わせはどれか？',
+   type:'single',cor:'A',
+   ch:[
+    {l:'A',x:'βラクタム系：時間依存性（%TAMが重要）→1日量を分割投与（例：CTRX 1 g×2回/日 または 2 g×1回/日）。アミノグリコシド系：濃度依存性（Cmax/MICが重要）→1日1回大量投与（例：アミカシン15〜20 mg/kg/日を1回で投与）'},
+    {l:'B',x:'βラクタム系：1日1回大量投与。アミノグリコシド系：1日3回分割投与'},
+    {l:'C',x:'両者とも1日2回投与が最も効果的'},
+    {l:'D',x:'PK/PDは理論的であり，実臨床では関係ない'}
+   ],
+   fb:'正解はA。PK/PDの基本：①時間依存性（βラクタム系・バンコマイシン）：MIC超過時間（%TAM）が重要→分割投与で血中濃度をMIC以上に維持。②濃度依存性（アミノグリコシド系・フルオロキノロン系）：Cmax/MICが重要→1日1回大量投与でピーク濃度を最大化。',
+   fbt:'鉄則3〜4：βラクタム系は時間依存性→分割投与。アミノグリコシド系は濃度依存性→1日1回大量投与'}
+ ]}
+,
+// ════════════════════════════
+// II. 入院編（追加）
+// ════════════════════════════
+{id:'c15',ph:2,icon:'🫘',title:'Ch.15 尿路感染症（UTI）',sub:'単純？ それとも複雑？',diff:1,
+ tlist:['膀胱炎と腎盂腎炎，単純性と複雑性を分けて考えよう','腎盂腎炎を疑ったら，敗血症と閉塞に注意','尿道カテーテル挿入中の患者では常に"CAUTI"に注意','男性の原因不明の発熱では必ず前立腺炎を疑おう'],
+ qs:[
+  {tno:'1',tphrase:'膀胱炎と腎盂腎炎，単純性と複雑性を分けて考えよう',
+   scene:'20歳女性，排尿時痛・頻尿・残尿感あり。発熱なし，CVA叩打痛なし。尿中白血球陽性。',
+   q:'鉄則1「膀胱炎と腎盂腎炎，単純性と複雑性を分けて考えよう」。この患者の正しい診断と治療方針はどれか？',
+   type:'single',cor:'B',
+   ch:[
+    {l:'A',x:'発熱がないので感染症ではない。経過観察'},
+    {l:'B',x:'下部尿路症状のみ・発熱なし・CVA叩打痛なし→単純性膀胱炎の診断。治療：ST合剤（バクタ®）1回2錠・1日2回・3日間，または第2世代セフェム3〜7日間'},
+    {l:'C',x:'単純性膀胱炎でも必ず入院させる'},
+    {l:'D',x:'まずMRIで膀胱を評価してから抗菌薬を開始する'}
+   ],
+   fb:'正解はB。鉄則1「膀胱炎と腎盂腎炎，単純性と複雑性を分けて考えよう」。単純性膀胱炎（非妊婦・若年女性・尿路異常なし）の特徴：下部尿路症状のみ（頻尿・排尿時痛・残尿感）・発熱なし・CVA叩打痛なし→外来での短期抗菌薬治療（3〜7日間）で可能。複雑性（男性・妊婦・カテーテル・尿路異常・免疫不全）は長期治療が必要。',
+   fbt:'鉄則1：膀胱炎と腎盂腎炎，単純性と複雑性を分けて考えよう'},
+  {tno:'2',tphrase:'腎盂腎炎を疑ったら，敗血症と閉塞に注意',
+   scene:'60代女性，発熱38.8°C・右腰背部痛・CVA叩打痛(+)。BP 96/60，HR 110。尿混濁あり。',
+   q:'鉄則2「腎盂腎炎を疑ったら，敗血症と閉塞に注意」。最優先で行うべきことはどれか？（複数選択）',
+   type:'multi',cor:['A','B','C'],
+   ch:[
+    {l:'A',x:'qSOFAを評価し敗血症の有無を確認する（BP低下＋頻脈→qSOFA≥2）'},
+    {l:'B',x:'腹部エコーで水腎症（閉塞性腎盂腎炎）がないかを確認する→あれば緊急ドレナージ（腎瘻・尿管ステント）が必要'},
+    {l:'C',x:'血液培養2セット＋尿培養を採取してから広域抗菌薬（CTRX 2g IV）を1時間以内に開始する'},
+    {l:'D',x:'まず経口抗菌薬で外来治療し，3日後に再診'}
+   ],
+   fb:'A・B・Cが正解。腎盂腎炎で最も怖いのは①敗血症（qSOFAで評価）②閉塞性腎盂腎炎（水腎症）。閉塞＋感染は抗菌薬だけでは制御できない→緊急ドレナージが必要。本症例はqSOFA 2点（BP低下＋頻脈）→敗血症として入院管理・広域抗菌薬の適応。D（外来治療）は誤り。',
+   fbt:'鉄則2：腎盂腎炎を疑ったら，敗血症と閉塞に注意（水腎症→緊急ドレナージ）'},
+  {tno:'3',tphrase:'尿道カテーテル挿入中の患者では常に"CAUTI"に注意',
+   scene:'骨折で入院中の72歳女性，尿道カテーテル留置15日目に38.4°Cの発熱。尿混濁あり。WBC 11,200，CRP 6.2。',
+   q:'鉄則3「CAUTI：catheter-associated UTI」の対応として正しいのはどれか？',
+   type:'single',cor:'C',
+   ch:[
+    {l:'A',x:'カテーテル留置中の尿混濁は正常なので治療不要'},
+    {l:'B',x:'尿培養を取って結果が出るまで抗菌薬は使わない'},
+    {l:'C',x:'①CAUTI以外の感染源を除外②可能ならカテーテルを抜去または交換③尿培養採取後に抗菌薬開始（培養結果でde-escalation）④カテーテルは必要な期間に限定する'},
+    {l:'D',x:'カテーテルを抜去すれば抗菌薬は不要'}
+   ],
+   fb:'正解はC。鉄則3「CAUTI に注意」。長期留置カテーテルは菌が定着するため，尿中の細菌・白血球だけではCAUTIの診断にならない。①他の感染源除外②カテーテル抜去/交換（感染源コントロール）③培養採取後に抗菌薬開始④可能な限り早期にカテーテル抜去。カテーテルの不必要な長期留置そのものを予防することが最重要。',
+   fbt:'鉄則3：尿道カテーテル挿入中の患者では常に"CAUTI"に注意（感染源コントロール＝抜去/交換）'},
+  {tno:'4',tphrase:'男性の原因不明の発熱では必ず前立腺炎を疑おう',
+   scene:'65歳男性，発熱・会陰部不快感・排尿障害。直腸診で前立腺に熱感・圧痛あり。',
+   q:'鉄則4「男性の原因不明の発熱では必ず前立腺炎を疑おう」。治療として正しいのはどれか？',
+   type:'single',cor:'B',
+   ch:[
+    {l:'A',x:'前立腺炎にはペニシリン系抗菌薬を3日間投与する'},
+    {l:'B',x:'急性前立腺炎には前立腺組織移行性の高いニューキノロン（レボフロキサシン500mg/日）またはST合剤を2〜4週間投与する（再発予防のため短期間治療は不可）'},
+    {l:'C',x:'直腸診で圧痛があれば必ずマッサージして分泌物を採取する'},
+    {l:'D',x:'尿道炎と同じ治療でよい（3〜7日間）'}
+   ],
+   fb:'正解はB。前立腺炎は尿路から前立腺への逆行性感染が多く，前立腺組織移行性の高い抗菌薬（ニューキノロン・ST合剤）を長期投与（急性：2〜4週間，慢性：4〜12週間）する。C（急性前立腺炎でのマッサージ）は敗血症を誘発するリスクがあり禁忌。短期治療（A・D）では再燃・慢性化リスクがある。',
+   fbt:'鉄則4：男性の原因不明の発熱では必ず前立腺炎を疑おう（ニューキノロンを2〜4週間）'}
+]},
+
+{id:'c16',ph:2,icon:'🧠',title:'Ch.16 細菌性髄膜炎',sub:'初期対応は丸暗記！1秒でも早く抗菌薬投与！',diff:3,
+ tlist:['細菌性髄膜炎を疑ったら迅速に血液培養を採取し，抗菌薬を投与，腰椎穿刺はそのあと','抗菌薬は第3世代セファロスポリン＋バンコマイシン','副腎皮質ステロイドは抗菌薬投与前，または同時に投与'],
+ qs:[
+  {tno:'1',tphrase:'細菌性髄膜炎を疑ったら迅速に血液培養を採取し，抗菌薬を投与，腰椎穿刺はそのあと',
+   scene:'65歳男性，発熱39.6°C・激しい頭痛・項部硬直・意識混濁。細菌性髄膜炎を疑った。',
+   q:'鉄則1「血液培養→抗菌薬投与→腰椎穿刺（CT後）」の正しい順序はどれか？',
+   type:'single',cor:'B',
+   ch:[
+    {l:'A',x:'腰椎穿刺→髄液培養採取→抗菌薬開始→頭部CT'},
+    {l:'B',x:'①血液培養2セット採取（数分以内）②CTRX 2g＋バンコマイシン＋デキサメタゾンを直ちに投与③頭部CT（ヘルニア除外）④腰椎穿刺→髄液検査'},
+    {l:'C',x:'まずMRIを撮影して診断を確定してから抗菌薬を開始する'},
+    {l:'D',x:'抗菌薬投与前に腰椎穿刺を行って髄液培養を採取することが最優先'}
+   ],
+   fb:'正解はB。鉄則1：細菌性髄膜炎は「1秒でも早い抗菌薬投与」が予後を決める。腰椎穿刺（LP）が先になると抗菌薬投与が遅延→死亡率上昇。正しい順序：①血液培養採取（LPより先）→②抗菌薬＋ステロイド投与→③CT（LPの禁忌を除外）→④LP。MRI（C）を待つのは時間の無駄。',
+   fbt:'鉄則1：細菌性髄膜炎→血液培養採取→抗菌薬投与→腰椎穿刺（腰椎穿刺を待って抗菌薬投与を遅らせない）'},
+  {tno:'2',tphrase:'抗菌薬は第3世代セファロスポリン＋バンコマイシン',
+   scene:'同じ患者。成人（50歳以上）の細菌性髄膜炎として経験的治療を開始する。',
+   q:'鉄則2「抗菌薬は第3世代セファロスポリン＋バンコマイシン」の理由と正しい処方はどれか？',
+   type:'single',cor:'C',
+   ch:[
+    {l:'A',x:'CTRX単剤2g IV 1回/日で十分（ペニシリン耐性肺炎球菌は少ない）'},
+    {l:'B',x:'アンピシリン単剤で全ての起因菌をカバーできる'},
+    {l:'C',x:'CTRX 2g IV 12時間毎＋バンコマイシン（ペニシリン耐性肺炎球菌：PRSPカバー）。50歳以上・免疫不全ではアンピシリン追加（Listeria monocytogenes カバー）'},
+    {l:'D',x:'メロペネム単剤で全てカバーできる'}
+   ],
+   fb:'正解はC。鉄則2「第3世代セファロスポリン＋バンコマイシン」。CTRX（セファロスポリン）は肺炎球菌・インフルエンザ菌をカバー，バンコマイシンはペニシリン耐性肺炎球菌（PRSP）をカバー。50歳以上・免疫不全・アルコール依存→Listeriaカバーにアンピシリン 2g IV 4時間毎を追加。',
+   fbt:'鉄則2：抗菌薬は第3世代セファロスポリン＋バンコマイシン（PRSPカバー。50歳以上はアンピシリン追加）'},
+  {tno:'3',tphrase:'副腎皮質ステロイドは抗菌薬投与前，または同時に投与',
+   scene:'同じ患者。抗菌薬と同時にデキサメタゾンの投与を検討している。',
+   q:'鉄則3「副腎皮質ステロイドは抗菌薬投与前，または同時に投与」の目的と正しい用法はどれか？',
+   type:'single',cor:'A',
+   ch:[
+    {l:'A',x:'デキサメタゾン 0.15 mg/kg IV 6時間毎×4日間（抗菌薬と同時か直前に開始）→炎症を抑制し，難聴・神経後遺症を軽減する。特に肺炎球菌性髄膜炎に有効'},
+    {l:'B',x:'ステロイドは細菌性髄膜炎には禁忌（免疫を抑制するため危険）'},
+    {l:'C',x:'抗菌薬開始の24時間後にステロイドを追加する'},
+    {l:'D',x:'プレドニゾロン内服で同等の効果が得られる'}
+   ],
+   fb:'正解はA。鉄則3「副腎皮質ステロイドは抗菌薬投与前，または同時に投与」。デキサメタゾンは炎症性サイトカインを抑制し，難聴（Haemophilus influenzae型）・神経後遺症（肺炎球菌型）を軽減する。効果は「抗菌薬と同時か直前」に投与した場合にのみ得られる（後から追加しても意味がない）。投与開始が遅れる場合は使用しない。',
+   fbt:'鉄則3：副腎皮質ステロイドは抗菌薬投与前，または同時に投与（難聴・神経後遺症を軽減）'}
+]},
+
+{id:'c17',ph:2,icon:'🌬️',title:'Ch.17 喘息発作・COPD増悪',sub:'wheeze＝喘息発作とは限らない',diff:2,
+ tlist:['wheezeをみたら，喘息発作，COPD増悪，心不全が鑑別','COPD増悪の治療はABCアプローチ','喘息発作をみたら，原因と重症度を確認','重症喘息発作では，ICU入室や人工呼吸器導入を躊躇しない'],
+ qs:[
+  {tno:'1',tphrase:'wheezeをみたら，喘息発作，COPD増悪，心不全が鑑別',
+   scene:'65歳男性，突然の喘鳴・呼吸困難。心疾患の既往あり。両肺野でwheeze聴取，下腿浮腫・頸静脈怒張あり。',
+   q:'鉄則1「wheezeをみたら喘息発作・COPD増悪・心不全が鑑別」。この患者で最も考えやすい診断はどれか？',
+   type:'single',cor:'C',
+   ch:[
+    {l:'A',x:'喘息発作（アレルゲン曝露→気道攣縮）として気管支拡張薬を投与'},
+    {l:'B',x:'COPD増悪（感染・アレルゲン）として抗菌薬を投与'},
+    {l:'C',x:'心不全による心臓性喘息（cardiac asthma）：下腿浮腫・頸静脈怒張＋心疾患の既往→フロセミドIV・BNP測定・心エコーを施行'},
+    {l:'D',x:'肺塞栓症として抗凝固療法を開始'}
+   ],
+   fb:'正解はC。鉄則1「wheezeをみたら喘息発作・COPD増悪・心不全を鑑別」。心疾患の既往＋浮腫＋頸静脈怒張＋wheeze→心臓性喘息（cardiac asthma）が最も疑わしい。心不全ではBNP/NT-proBNPが著明上昇，胸部X線で心拡大・肺水腫を確認。初期治療：酸素・NPPV・フロセミドIV（利尿）。気管支拡張薬（A・B）は一時的には使えるが根本治療にならない。',
+   fbt:'鉄則1：wheezeをみたら，喘息発作，COPD増悪，心不全が鑑別（心臓性喘息を見逃すな）'},
+  {tno:'2',tphrase:'COPD増悪の治療はABCアプローチ',
+   scene:'COPD既往の70歳男性，感染を契機に喘鳴・呼吸困難増悪。SpO₂ 82%，pH 7.28，PaCO₂ 72mmHg。',
+   q:'鉄則2「COPD増悪の治療はABCアプローチ」。A・B・Cそれぞれが指す治療として正しいのはどれか？',
+   type:'single',cor:'A',
+   ch:[
+    {l:'A',x:'A（Airway/気道管理＋酸素：目標SpO₂ 88〜92%），B（Bronchodilator：SABA＋SAMAネブライザー吸入），C（Corticosteroid：メチルプレドニゾロン40mg IV＋抗菌薬±NPPV）'},
+    {l:'B',x:'A（抗菌薬），B（βブロッカー），C（カルシウム拮抗薬）'},
+    {l:'C',x:'A（アドレナリン），B（βラクタム系抗菌薬），C（カルディオバージョン）'},
+    {l:'D',x:'COPD増悪に高流量酸素でSpO₂ 95%以上を目指す'}
+   ],
+   fb:'正解はA。COPD増悪ABCアプローチ：A（Airway/酸素：目標SpO₂ 88〜92%，高流量酸素はCO₂ナルコーシスのリスク）・B（Bronchodilator：SABA[サルブタモール]＋SAMA[イプラトロピウム]ネブライザー）・C（Corticosteroid：ステロイド全身投与＋感染時は抗菌薬）。pH<7.35＋CO₂貯留→NPPVの適応。',
+   fbt:'鉄則2：COPD増悪の治療はABCアプローチ（A：酸素管理，B：気管支拡張薬，C：ステロイド＋抗菌薬）'},
+  {tno:'3〜4',tphrase:'喘息発作の重症度を確認し，重症なら躊躇しない',
+   scene:'30歳女性，喘息発作。β₂吸入2回しても改善なし。SpO₂ 90%，会話困難，補助呼吸筋使用。',
+   q:'この喘息発作への対応として正しいものを選べ（複数選択）',
+   type:'multi',cor:['A','B','C'],
+   ch:[
+    {l:'A',x:'サルブタモール（SABA）ネブライザー＋イプラトロピウム（SAMA）吸入を繰り返し施行'},
+    {l:'B',x:'メチルプレドニゾロン40〜125mg IV（全身性ステロイドで気道炎症を抑制）'},
+    {l:'C',x:'改善なければアミノフィリン点滴・MgSO₄静注・NPPV/挿管を検討'},
+    {l:'D',x:'吸入ステロイド（ICS）だけで重症発作を管理できる'}
+   ],
+   fb:'A・B・Cが正解。重症喘息発作の治療：①SABA＋SAMA頻回吸入②全身性ステロイド（IV）③酸素（目標SpO₂ ≥92%）④アミノフィリン点滴（気管支拡張）⑤MgSO₄ 2g IV（気管支平滑筋弛緩）⑥改善なければNPPV・気管挿管。D（ICSだけ）では急性発作には効果不十分。鉄則4「重症喘息発作では躊躇しない」。',
+   fbt:'鉄則3〜4：喘息発作の重症度を確認し，重症なら（ステロイドIV・NPPV・挿管を）躊躇しない'}
+]},
+
+{id:'c18',ph:2,icon:'💙',title:'Ch.18 急性心不全',sub:'迅速に病態を把握し，すみやかに治療介入をする',diff:2,
+ tlist:['急性心不全の診断は問診と身体所見＝Framingham criteriaで行い，病態把握と早期介入をする','急性心不全の初期治療はクリニカルシナリオで開始','急性心不全の病態把握にはwet or dry?（うっ血）とcold or warm?（低灌流）を意識し，病態に応じた治療をする','急性心不全の原因は「FAILURE」で鑑別'],
+ qs:[
+  {tno:'1',tphrase:'急性心不全の診断はFramingham criteriaで行い，病態把握と早期介入をする',
+   scene:'65歳女性，夜間発作性呼吸困難・起坐呼吸・下腿浮腫で来院。心疾患の既往あり。',
+   q:'急性心不全の迅速な診断に使うFramingham criteriaの大症状として正しいものはどれか？（複数選択）',
+   type:'multi',cor:['A','B','C'],
+   ch:[
+    {l:'A',x:'発作性夜間呼吸困難または起坐呼吸'},
+    {l:'B',x:'頸静脈怒張（JVD）'},
+    {l:'C',x:'肺ラ音（crackles）・肺水腫'},
+    {l:'D',x:'足首の浮腫（下腿浮腫のみ）'}
+   ],
+   fb:'A・B・Cが正解。Framingham criteriaの大症状（大症状2つ，または大症状1＋小症状2で心不全診断）：①発作性夜間呼吸困難/起坐呼吸②頸静脈怒張③肺ラ音④心拡大（X線）⑤急性肺水腫⑥Ⅲ音ギャロップ⑦静脈圧上昇。D（下腿浮腫のみ）は小症状。診断確定後はBNP/NT-proBNP・心エコー・胸部X線で迅速に病態把握する。',
+   fbt:'鉄則1：急性心不全の診断はFramingham criteriaで行い，病態把握と早期介入をする'},
+  {tno:'3',tphrase:'wet or dry?（うっ血）とcold or warm?（低灌流）を意識し，病態に応じた治療をする',
+   scene:'急性心不全の診断。Wet（浮腫・crackles・JVD）かつWarm（四肢温・BP保たれている）の所見。',
+   q:'鉄則3「wet or dry・cold or warm」の分類で，この患者（Wet&Warm）への正しい治療はどれか？',
+   type:'single',cor:'A',
+   ch:[
+    {l:'A',x:'Wet&Warm（最多）：うっ血あり＋末梢灌流保たれている→利尿薬（フロセミド IV）が主体。NPPV/硝酸薬（ニトログリセリン）も使用可'},
+    {l:'B',x:'Wet&Warm：カテコラミン（ドブタミン）が第一選択'},
+    {l:'C',x:'Wet&Cold（うっ血＋低灌流）：輸液で末梢灌流を改善する'},
+    {l:'D',x:'Dry&Cold：大量利尿薬で対応する'}
+   ],
+   fb:'正解はA。鉄則3の4分類：①Wet&Warm（最多，約70%）：うっ血あり・灌流保たれている→利尿薬（フロセミドIV）±硝酸薬/NPPV。②Wet&Cold（最重症）：うっ血＋低灌流→カテコラミン（ドブタミン）＋利尿薬。③Dry&Warm：安定→外来管理。④Dry&Cold（まれ）：右心不全・心タンポナーデ→輸液試み。Wet&ColdへのA（利尿薬のみ）は灌流悪化させるので注意。',
+   fbt:'鉄則3：wet or dry?（うっ血）とcold or warm?（低灌流）を意識し，病態に応じた治療をする'},
+  {tno:'4',tphrase:'急性心不全の原因は「FAILURE」で鑑別',
+   scene:'心不全患者で増悪因子を検索する。',
+   q:'心不全増悪因子「FAILURE」の各文字が指す原因として正しいのはどれか？',
+   type:'single',cor:'B',
+   ch:[
+    {l:'A',x:'F：食欲低下，A：エイズ，I：虚血，L：脂肪，U：尿量増加，R：腎炎，E：内視鏡'},
+    {l:'B',x:'F（Forgot meds：服薬忘れ）・A（Arrhythmia/Anemia：不整脈・貧血）・I（Infection/Ischemia：感染・虚血）・L（Lifestyle：塩分過剰）・U（Upregulators：甲状腺機能亢進症）・R（Rheumatic/valve：弁膜症）・E（Embolism：塞栓）'},
+    {l:'C',x:'FAILURE全て心筋梗塞に関連する因子'},
+    {l:'D',x:'FAILUREは関係なく，心不全の増悪は予測不能'}
+   ],
+   fb:'正解はB。FAILURE：F（Forgot meds：服薬不順）・A（Arrhythmia：特に心房細動，Anemia：貧血）・I（Infection：感染症，Ischemia：心筋虚血）・L（Lifestyle change：塩分過剰・水分過多）・U（Upregulators：甲状腺機能亢進症）・R（Rheumatic valve or other valvular diseases：弁膜症）・E（Embolism：肺塞栓）。増悪因子を同定して除去することが治療の柱。',
+   fbt:'鉄則4：急性心不全の原因は「FAILURE」で鑑別（増悪因子を同定して除去する）'}
+]},
+
+{id:'c20',ph:2,icon:'⚡',title:'Ch.20 けいれん',sub:'あせらずまずはABC確保',diff:2,
+ tlist:['けいれんをみたらまずはABC確保','とにかくけいれんを「止める」','止めたらけいれん再発を「予防する」','失神と心因性非てんかん性発作（PNES）との鑑別をしよう','けいれんの原因検索をしよう'],
+ qs:[
+  {tno:'1',tphrase:'けいれんをみたらまずはABC確保',
+   scene:'夜間当直中，病棟から「患者がけいれんしている」と電話が来た。',
+   q:'鉄則1「けいれんをみたらまずはABC確保」。電話口で最初に指示することはどれか？',
+   type:'single',cor:'B',
+   ch:[
+    {l:'A',x:'「採血をして今すぐ血液を送ってください」'},
+    {l:'B',x:'「救急カートとモニター（心電図・SpO₂・血圧）を準備，酸素をBVMまたはジャクソンリース回路で投与できるよう準備，ジアゼパム（ホリゾン®）1/2A（5mg）を注射器に準備してください」→すぐ病室へ'},
+    {l:'C',x:'「頭部CTを先に取ってください」'},
+    {l:'D',x:'「まず上級医に相談します」と言ってから動く'}
+   ],
+   fb:'正解はB。鉄則1「けいれんをみたらまずはABC確保」。電話口で：①救急カート準備②モニター装着指示③酸素準備④ジアゼパム（ホリゾン®）5mg準備を同時並行で指示→すぐ病室へ駆けつける。あせって動揺するより「まずABC」と落ち着いて指示することが重要。',
+   fbt:'鉄則1：けいれんをみたらまずはABC確保（電話口でも指示を出しながらすぐ病室へ）'},
+  {tno:'2',tphrase:'とにかくけいれんを「止める」',
+   scene:'病棟で70歳男性がけいれん発作中（2分以上継続）。静脈路なし。',
+   q:'鉄則2「とにかくけいれんを止める」。静脈路がない場合の第一選択はどれか？',
+   type:'single',cor:'B',
+   ch:[
+    {l:'A',x:'静脈路が確保できるまで何もしない'},
+    {l:'B',x:'ジアゼパム（ホリゾン®）5〜10mgを直腸内投与（注腸）する。静脈路確保後はジアゼパム5mg IVが第一選択'},
+    {l:'C',x:'フェニトインを筋注する'},
+    {l:'D',x:'舌を押さえるために口の中に棒を入れる（咬舌防止）'}
+   ],
+   fb:'正解はB。鉄則2「とにかくけいれんを止める」。静脈路がない場合：ジアゼパム注腸（保険適応外だが有効）またはミダゾラム鼻腔内/頬粘膜投与。静脈路確保後：ジアゼパム5mg IV（効果発現1分程度，追加投与可。最大20mg）。D（口の中に棒）は誤り→歯・口腔の損傷リスク，気道を閉塞するリスクがある。けいれん継続5分以上→けいれん重積として緊急対応。',
+   fbt:'鉄則2：とにかくけいれんを「止める」（ジアゼパム5mg IV，静脈路なし→注腸）'},
+  {tno:'3',tphrase:'止めたらけいれん再発を「予防する」',
+   scene:'ジアゼパムでけいれんが停止した。次のステップを考える。',
+   q:'鉄則3「止めたらけいれん再発を予防する」。再発予防に使用する抗けいれん薬として正しいのはどれか？',
+   type:'single',cor:'C',
+   ch:[
+    {l:'A',x:'ジアゼパムをさらに大量に追加投与する（最も確実）'},
+    {l:'B',x:'レベチラセタム（イーケプラ®）は腎機能が正常なら禁忌'},
+    {l:'C',x:'ホスフェニトイン（ホストイン®）22.5mg/kg IVまたはレベチラセタム（イーケプラ®）500mg IV（相互作用少ない）→速やかに経口抗てんかん薬へ移行'},
+    {l:'D',x:'再発予防は不要。様子をみる'}
+   ],
+   fb:'正解はC。鉄則3「止めたらけいれん再発を予防する」。急性症候性けいれん停止後の再発予防：ホスフェニトイン（ホストイン®）22.5mg/kg IV（投与速度3mg/kg/分以下）またはレベチラセタム（イーケプラ®）500mg IV（相互作用少なく使いやすい）。その後，原因・既往に応じて経口抗てんかん薬へ移行。',
+   fbt:'鉄則3：止めたらけいれん再発を「予防する」（ホスフェニトインまたはレベチラセタムを使用）'},
+  {tno:'5',tphrase:'けいれんの原因検索をしよう',
+   scene:'けいれんが停止した後，原因を検索する。',
+   q:'鉄則5「けいれんの原因検索をしよう」。けいれんの原因として確認すべきものはどれか？（複数選択）',
+   type:'multi',cor:['A','B','C'],
+   ch:[
+    {l:'A',x:'低血糖・低ナトリウム血症・低カルシウム血症・電解質異常（代謝性）'},
+    {l:'B',x:'脳血管障害・脳腫瘍・硬膜下血腫・脳炎・髄膜炎（構造的・感染性）'},
+    {l:'C',x:'薬剤（抗菌薬・向精神薬・テオフィリン）・アルコール離脱・てんかんの既往'},
+    {l:'D',x:'けいれんは原因不明が多いので検索しても意味がない'}
+   ],
+   fb:'A・B・Cが正解。けいれんの原因検索（AEIOUによるアプローチ）：代謝性（低血糖・電解質異常・肝腎不全）・構造的（脳腫瘍・硬膜下血腫・脳梗塞後）・感染性（脳炎・髄膜炎）・薬剤性・てんかん既往。まず低血糖を除外（最も治療しやすい可逆的原因）→頭部CT→電解質→MRI（CT陰性で構造的疾患を疑う場合）→必要に応じて腰椎穿刺。',
+   fbt:'鉄則5：けいれんの原因検索をしよう（低血糖除外→CT→電解質→MRI）'}
+]},
+
+{id:'c21',ph:2,icon:'🫘',title:'Ch.21 急性腎障害（AKI）',sub:'常に同じステップで考えられるようになろう！',diff:2,
+ tlist:['腎機能障害（Crの上昇）をみたら，AKI・CKD・AKI on CKD？か判断','AKIがあれば①腎後性→②腎前性→③腎性の順で鑑別','緊急透析の適応は"AIUEO"','AKIでは，薬剤とその用量を必ずチェック'],
+ qs:[
+  {tno:'1',tphrase:'腎機能障害をみたら，AKI・CKD・AKI on CKD？か判断',
+   scene:'入院患者のCrが先週1.0→今週2.4 mg/dLに上昇。今まで腎機能は正常だった。',
+   q:'AKIの診断基準として正しいのはどれか？',
+   type:'single',cor:'B',
+   ch:[
+    {l:'A',x:'Crが3.0 mg/dL以上になったときがAKIの定義'},
+    {l:'B',x:'AKI定義：①Cr ≥0.3 mg/dL上昇（48時間以内）②Cr ≥1.5倍上昇（7日以内）③尿量<0.5 mL/kg/時×6時間以上　→本症例：Cr 1.0→2.4（2.4倍上昇）→AKI Stage IIIの診断'},
+    {l:'C',x:'慢性腎臓病（CKD）なので緊急性はなく経過観察でよい'},
+    {l:'D',x:'AKIの診断には腎生検が必ず必要'}
+   ],
+   fb:'正解はB。AKI定義（KDIGO 2012）：①ΔCr≥0.3 mg/dL（48時間以内）②Cr≥ベースライン×1.5（7日以内）③尿量<0.5 mL/kg/時×6時間以上。本症例：Cr 2.4倍上昇→Stage IIIのAKI（Cr×3以上またはCr≥4.0 mg/dLまたは腎代替療法）。既往正常→AKI（新規発症），既往に腎機能低下あり→AKI on CKDを考える。',
+   fbt:'鉄則1：腎機能障害（Crの上昇）をみたら，AKI・CKD・AKI on CKD？か判断'},
+  {tno:'2',tphrase:'AKIがあれば①腎後性→②腎前性→③腎性の順で鑑別',
+   scene:'AKIと診断した患者。次に原因を鑑別する。',
+   q:'鉄則2「腎後性→腎前性→腎性の順で鑑別」の理由と鑑別方法として正しいのはどれか？',
+   type:'single',cor:'A',
+   ch:[
+    {l:'A',x:'腎後性（尿路閉塞）は解除すれば回復→腹部エコー（水腎症の確認）が最初。次に腎前性（脱水・低血圧→輸液反応性を確認）。腎性（腎実質：ATN・糸球体腎炎等）は除外診断'},
+    {l:'B',x:'腎生検が最優先（原因確定のため）'},
+    {l:'C',x:'全例にメチルプレドニゾロンを投与してから鑑別する'},
+    {l:'D',x:'AKIは必ず透析が必要なので，鑑別より先に透析室に連絡する'}
+   ],
+   fb:'正解はA。鉄則2「①腎後性→②腎前性→③腎性の順で鑑別」。腎後性（閉塞→水腎症）は尿路閉塞の解除で改善→エコーで確認（最も可逆性が高い）。腎前性（脱水・心不全・肝硬変→腎灌流低下）は輸液反応性で判断。腎性（ATN：細胞間柱，造影剤腎症，薬剤性，糸球体腎炎）は尿沈渣・尿中電解質等で精査。',
+   fbt:'鉄則2：AKIがあれば①腎後性→②腎前性→③腎性の順で鑑別'},
+  {tno:'3',tphrase:'緊急透析の適応は"AIUEO"',
+   scene:'AKI Stage III（Cr 6.8，BUN 98，K 7.2，pH 7.18，体液過剰で肺水腫あり）の患者。',
+   q:'緊急透析の適応「AIUEO」として正しいのはどれか？',
+   type:'single',cor:'C',
+   ch:[
+    {l:'A',x:'AIUEO：AかBかCかDかEかで判断する'},
+    {l:'B',x:'Crが5.0以上になったら全例透析が必要'},
+    {l:'C',x:'A（Acidosis：代謝性アシドーシスpH<7.1）・I（Intoxication：透析で除去できる中毒）・U（Uremia：尿毒症症状）・E（Electrolytes：高K血症>6.5＋治療抵抗）・O（Overload：体液過剰）→本症例はA＋E＋O：3つの適応あり→緊急透析'},
+    {l:'D',x:'透析の開始はCr 10.0を超えるまで待つ'}
+   ],
+   fb:'正解はC。緊急透析の適応「AIUEO」：A（Acidosis：pH<7.1で内科治療無効）・I（Intoxication：透析除去可能な薬物：メタノール・エチレングリコール・Li・アスピリン）・U（Uremia：尿毒症症状：心膜炎・脳症・出血傾向）・E（Electrolytes：高K血症>6.5またはECG変化が内科治療無効）・O（Overload：体液過剰・肺水腫で利尿薬無効）。',
+   fbt:'鉄則3：緊急透析の適応は"AIUEO"（Acidosis・Intoxication・Uremia・Electrolytes・Overload）'},
+  {tno:'4',tphrase:'AKIでは，薬剤とその用量を必ずチェック',
+   scene:'AKI患者の薬剤を確認している。ゲンタマイシン・NSAIDs・ACE阻害薬が投与中。',
+   q:'鉄則4「AKIでは薬剤と用量を必ずチェック」。対応として正しいのはどれか？（複数選択）',
+   type:'multi',cor:['A','B','C'],
+   ch:[
+    {l:'A',x:'ゲンタマイシン（アミノグリコシド系）：直接腎毒性があるため中止を検討，TDMでトラフ値を確認'},
+    {l:'B',x:'NSAIDs：プロスタグランジン抑制→腎血流低下→腎前性AKI増悪→中止'},
+    {l:'C',x:'ACE阻害薬：輸出細動脈拡張→GFR低下→腎前性AKI増悪→中止を検討'},
+    {l:'D',x:'AKIがあっても薬剤投与量は変更不要'}
+   ],
+   fb:'A・B・Cが正解。鉄則4「AKIでは薬剤と用量を必ずチェック」。腎毒性薬剤：①アミノグリコシド系（ゲンタマイシン等）②NSAIDs③造影剤④ACE阻害薬/ARB⑤シクロスポリン⑥アムホテリシンB。AKI時は腎排泄型薬剤の蓄積→副作用リスク増大→用量調整必須。腎機能に応じて全薬剤の用量を見直す。',
+   fbt:'鉄則4：AKIでは，薬剤とその用量を必ずチェック（腎毒性薬剤を中止・用量調整）'}
+]},
+
+{id:'c22',ph:2,icon:'🧪',title:'Ch.22 低ナトリウム血症',sub:'Naは体内最大の浸透圧物質',diff:3,
+ tlist:['低Na血症をみたらまず血漿浸透圧を測定','低張性低Na血症では，尿浸透圧で水中毒と溶質摂取不足をまず除外','尿浸透圧のチェック後は，尿中Na濃度を評価','低Na血症の治療では時間経過，症状，細胞外液量が重要','Na補正は24時間で10 mEq/L，その後は24時間ごとに8 mEq/Lまで'],
+ qs:[
+  {tno:'1〜2',tphrase:'低Na血症をみたらまず血漿浸透圧を測定，低張性低Naでは尿浸透圧で鑑別',
+   scene:'Na 122 mEq/L（低Na血症）。次のステップを考える。',
+   q:'低Na血症の系統的鑑別として正しい順番はどれか？',
+   type:'single',cor:'B',
+   ch:[
+    {l:'A',x:'まずSIADHと診断して飲水制限を開始する'},
+    {l:'B',x:'①血漿浸透圧（低張性<275？等張性？高張性？）→②低張性なら尿浸透圧（<100：水中毒/溶質摂取不足，>100：水の排泄障害）→③尿中Na濃度（<30：体液量低下，>30：SIADH・腎性塩類喪失等）→④細胞外液量の評価'},
+    {l:'C',x:'直ちに3%高張食塩水を投与する'},
+    {l:'D',x:'Na補充だけで全ての低Na血症は治療できる'}
+   ],
+   fb:'正解はB。低Na血症の鑑別ステップ：①血漿浸透圧（低張性/等張性/高張性）→②低張性なら尿浸透圧（<100 mOsm/kg：水中毒や飲水過多→水制限のみ，>100：ADH過剰等）→③尿中Na（<30 mEq/L：有効循環血液量低下[体液量低下・心不全・肝硬変]，>30：SIADH・副腎不全・甲状腺機能低下症・腎性塩類喪失）。',
+   fbt:'鉄則1〜2：低Na血症→まず血漿浸透圧→尿浸透圧→尿中Na濃度の順で鑑別'},
+  {tno:'5',tphrase:'Na補正は24時間で10 mEq/L，その後は24時間ごとに8 mEq/Lまで',
+   scene:'慢性低Na血症（Na 112 mEq/L，3日前から徐々に低下）。症状は軽度の嘔気のみ。治療を開始する。',
+   q:'鉄則5「Na補正は24時間で10 mEq/L，その後は24時間ごとに8 mEq/Lまで」。なぜこの制限が重要か？',
+   type:'single',cor:'C',
+   ch:[
+    {l:'A',x:'補正が遅すぎると脳浮腫で死亡するため，できるだけ速く補正する'},
+    {l:'B',x:'24時間で20 mEq/L以上を目標に積極的に補正する'},
+    {l:'C',x:'慢性低Na血症を急速に補正すると浸透圧性脱髄症候群（ODS：橋中心髄鞘崩壊症）を引き起こす→四肢麻痺・嚥下障害・昏睡・死亡のリスク。1日目：最大10 mEq/L，以降：8 mEq/L/日以内が目標（高リスク例はさらに低く）'},
+    {l:'D',x:'症状が軽いので補正は不要。水をたくさん飲ませる'}
+   ],
+   fb:'正解はC。鉄則5「Na補正は24時間で10 mEq/L，その後24時間ごとに8 mEq/Lまで」。慢性低Na血症の急速補正→ODS（橋中心髄鞘崩壊症）：脱髄が橋中心部に起こり，四肢麻痺・嚥下障害・意識障害。特にリスク高：K<3.5・アルコール依存・肝疾患・低栄養。症状がある（けいれん・意識障害）場合のみ高張食塩水（3%NaCl）投与を考慮。',
+   fbt:'鉄則5：Na補正は24時間で10 mEq/L，その後は24時間ごとに8 mEq/Lまで（急速補正→ODS）'}
+]},
+
+{id:'c23',ph:2,icon:'🧪',title:'Ch.23 高カリウム血症',sub:'疑うが，信じて対応，高カリウム',diff:2,
+ tlist:['高K血症をみたら，まずは偽性高K血症を考え，Kを再検','偽性高K血症とわかるまでは，12誘導心電図を施行して真の高K血症として対応','K>6.0 mEq/Lもしくは心電図変化を伴う高K血症では，緊急治療を開始','高K血症の初期治療は効果発現までの時間を意識','高K血症の原因は"過剰負荷"，"細胞内外シフト"，"排出障害"の3つ'],
+ qs:[
+  {tno:'1〜2',tphrase:'まずは偽性高K血症を考えてKを再検，真の高K血症として心電図施行',
+   scene:'外来採血でK 6.8 mEq/Lの報告。患者は症状がなく元気。採血は少し困難だったとのこと。',
+   q:'鉄則1「まずは偽性高K血症を考え，Kを再検」。偽性高K血症の原因として正しいのはどれか？',
+   type:'single',cor:'B',
+   ch:[
+    {l:'A',x:'腎機能が良好でも高K血症は必ず本物'},
+    {l:'B',x:'採血時の溶血（採血困難・強い吸引→赤血球が壊れてKが漏出），または長時間放置・高血小板数/高白血球数→偽性高K血症→再採血（スムーズに採血後すぐに検査）'},
+    {l:'C',x:'K>6.0なら全例で即座に透析を開始する'},
+    {l:'D',x:'偽性高K血症は存在しないので心電図変化がなくても全て本物'}
+   ],
+   fb:'正解はB。鉄則1「まずは偽性高K血症を考える」。偽性高K血症：採血時の溶血（赤血球→Kが漏出）・長時間放置・高白血球症・高血小板症。無症状＋採血困難の経緯→偽性高K血症を疑ってスムーズな再採血。しかし鉄則2「偽性とわかるまでは心電図で真の高K血症として対応」する（どちらにせよ心電図は施行）。',
+   fbt:'鉄則1〜2：高K血症→まずは偽性を考えてKを再検，偽性確定まで心電図で真の高K血症として対応'},
+  {tno:'3〜4',tphrase:'K>6.0もしくは心電図変化あり→緊急治療。効果発現時間を意識',
+   scene:'K 7.2 mEq/L，心電図：テント状T波，PR延長。緊急治療を開始する。',
+   q:'高K血症の緊急治療を「効果発現時間」の速い順に正しく並べたのはどれか？',
+   type:'single',cor:'A',
+   ch:[
+    {l:'A',x:'①グルコン酸Ca（カルチコール®）IV（即時：心膜安定化，K値は下がらない）→②GI（ブドウ糖＋インスリン）IV＋β₂吸入（15〜30分：細胞内シフト）→③イオン交換樹脂/フロセミド（1〜数時間：排泄）→④透析（最終手段）'},
+    {l:'B',x:'透析→インスリン→カルシウム→フロセミドの順'},
+    {l:'C',x:'まずK補充をして血清Kを正常化する'},
+    {l:'D',x:'全ての高K血症に対して同じ治療を同時に始める（順番は関係ない）'}
+   ],
+   fb:'正解はA。高K血症治療の3ステップ（時間を意識）：①心保護（即時）：グルコン酸Ca 10mL IV→②細胞内シフト（15〜30分）：ブドウ糖50g＋インスリン10単位 IV，β₂吸入（サルブタモール）→③排泄（1〜数時間）：フロセミド，イオン交換樹脂，透析（重症・難治性）。心電図変化あり→グルコン酸Caを最初に。',
+   fbt:'鉄則3〜4：K>6.0もしくは心電図変化あり→緊急治療（①Ca静注→②細胞内シフト→③排泄）'}
+]},
+
+{id:'c24',ph:2,icon:'🩸',title:'Ch.24 消化管出血',sub:'出血の性状から出ている部位を見極める',diff:2,
+ tlist:['消化管出血が疑われたら，消化管以外の出血を否定して，性状から「上下」を想定する','上部消化管出血では循環と呼吸を維持して早めの内視鏡検査へ','下部消化管出血では病歴と身体所見，直腸診で診断に迫り，画像と内視鏡検査へ'],
+ qs:[
+  {tno:'1',tphrase:'消化管出血が疑われたら，性状から「上下」を想定する',
+   scene:'黒色便（タール便）で来院した80歳男性。NSAIDs常用。',
+   q:'鉄則1「性状から上下を想定する」。黒色便（タール便）はどこからの出血を示唆するか？',
+   type:'single',cor:'B',
+   ch:[
+    {l:'A',x:'鉄剤内服でも黒色便になるので，消化管出血ではない可能性が高い'},
+    {l:'B',x:'黒色便（タール便）は上部消化管出血（Treitz靭帯より口側：食道・胃・十二指腸）を示唆。血液がHClで消化されてヘモグロビンが変性する。NSAIDs使用→消化性潰瘍からの出血が最も疑わしい'},
+    {l:'C',x:'黒色便は必ず大腸からの出血を示す'},
+    {l:'D',x:'タール便は正常な便の色なので問題ない'}
+   ],
+   fb:'正解はB。黒色便（タール便）は上部消化管出血（Treitz靭帯より口側）の特徴。血液がHClで消化されヘモグロビンが変性する（臭いが強い）。鮮血便（hematochezia）は下部消化管出血（大腸・直腸・肛門）の特徴。ただし大量の上部消化管出血では鮮血便が出ることもある。鉄剤内服・ビスマス製剤でも黒色便になるため病歴確認が重要。',
+   fbt:'鉄則1：消化管出血→性状から「上下」を想定する（黒色便/タール便→上部，鮮血便→下部）'},
+  {tno:'2',tphrase:'上部消化管出血では循環と呼吸を維持して早めの内視鏡検査へ',
+   scene:'上部消化管出血（タール便・吐血）の患者。BP 88/56，HR 124，Hb 7.2 g/dL。',
+   q:'鉄則2「循環と呼吸を維持して早めの内視鏡検査へ」。正しい初期対応を選べ（複数選択）',
+   type:'multi',cor:['A','B','C'],
+   ch:[
+    {l:'A',x:'2本の末梢ルート（16G以上）確保→細胞外液フラッシュ投与（出血性ショックへの対応）'},
+    {l:'B',x:'輸血の準備（Hb 7以下・循環不安定→赤血球輸血）＋血液型・クロスマッチ採血'},
+    {l:'C',x:'消化器内科に緊急コンサルト→循環が安定次第，24時間以内に内視鏡（止血処置）へ'},
+    {l:'D',x:'内視鏡は3日後に予定でよい（緊急性はない）'}
+   ],
+   fb:'A・B・Cが正解。上部消化管出血の初期対応：①輸液蘇生（2本の太いライン・細胞外液）②輸血準備（Hb<7またはショック）③PPI投与（オメプラゾール等でpHを上昇→止血促進）④消化器内科コンサルト→24時間以内の緊急内視鏡（止血処置）。D（3日後）は誤り，活動性出血を見逃す危険がある。',
+   fbt:'鉄則2：上部消化管出血→循環と呼吸を維持して早めの（24時間以内の）内視鏡検査へ'},
+  {tno:'3',tphrase:'下部消化管出血では直腸診で診断に迫り，画像と内視鏡検査へ',
+   scene:'鮮血便の75歳男性。バイタル安定。直腸診：痔核なし，タール便（+）。',
+   q:'鉄則3「下部消化管出血→直腸診で診断に迫り，画像と内視鏡検査へ」。適切な次のステップはどれか？',
+   type:'single',cor:'B',
+   ch:[
+    {l:'A',x:'バイタルが安定しているので外来フォローでよい'},
+    {l:'B',x:'腹部造影CT（活動性出血の部位同定・腫瘍の有無）→出血が持続するか安定後に下部消化管内視鏡（大腸カメラ）→止血処置または病理診断'},
+    {l:'C',x:'上部消化管内視鏡だけで十分'},
+    {l:'D',x:'下部消化管出血は全例で緊急手術が必要'}
+   ],
+   fb:'正解はB。下部消化管出血の進め方：直腸診（痔核・直腸癌の触診）→造影CT（活動性出血部位・腫瘍・血管異形成の確認）→循環安定後に大腸内視鏡（止血・生検）。下部消化管出血の主な原因：大腸憩室出血（最多）・虚血性大腸炎・大腸ポリープ/癌・痔核・血管異形成。',
+   fbt:'鉄則3：下部消化管出血→病歴と直腸診で診断に迫り，造影CTと内視鏡検査へ'}
+]},
+
+{id:'c25',ph:2,icon:'🫁',title:'Ch.25 急性膵炎',sub:'最重要Pointは輸液，適正な輸液を心がける！',diff:2,
+ tlist:['原因は胆石とアルコールで70%を占める','膵酵素（アミラーゼ，リパーゼ）と造影CTで診断し，重症度も評価する','治療は超早期の迅速な輸液，躊躇しない'],
+ qs:[
+  {tno:'1',tphrase:'原因は胆石とアルコールで70%を占める',
+   scene:'58歳男性，大酒家，突然の上腹部痛・嘔気。アミラーゼ 1,420 IU/L，リパーゼ 3,200 IU/L。',
+   q:'鉄則1「原因は胆石とアルコールで70%を占める」。急性膵炎と診断した後，最初に行うべき原因検索はどれか？',
+   type:'single',cor:'B',
+   ch:[
+    {l:'A',x:'原因は関係ないので治療だけ開始する'},
+    {l:'B',x:'①腹部エコー（胆石・胆泥の確認）②飲酒歴の聴取（アルコール性）→この2つで70%の原因が特定できる。胆石性膵炎ならERCPによる治療介入が必要になることがある'},
+    {l:'C',x:'EUS（超音波内視鏡）を最初に施行する'},
+    {l:'D',x:'急性膵炎の原因はほとんど特発性なので検索不要'}
+   ],
+   fb:'正解はB。鉄則1「原因は胆石とアルコールで70%」。胆石性膵炎は（胆石により閉塞が続く場合）ERCP＋胆石除去が必要→エコーで確認。その他の原因：高TG血症・高Ca血症・薬剤・ERCP後・外傷・膵癌（特に再発性膵炎では膵癌の除外が重要）。原因によって再発予防策が異なる（胆石→胆嚢摘出，アルコール→禁酒）。',
+   fbt:'鉄則1：急性膵炎の原因は胆石とアルコールで70%（胆石→エコー確認，アルコール→飲酒歴）'},
+  {tno:'2〜3',tphrase:'膵酵素と造影CTで診断し重症度評価，治療は超早期の迅速な輸液',
+   scene:'同じ患者。BP 96/62，HR 118，腹部CT：膵の腫大・周囲脂肪織の濃度上昇・膵壊死の疑い（CT gradeC）。',
+   q:'鉄則3「治療は超早期の迅速な輸液，躊躇しない」。急性膵炎の初期輸液として正しいのはどれか？',
+   type:'single',cor:'A',
+   ch:[
+    {l:'A',x:'発症後3〜6時間以内に乳酸リンゲル液（または生食）を150〜500 mL/時で急速輸液開始。膵炎では大量の体液が第3スペースに移動するため，初期に十分な輸液が膵壊死の進行を抑制する'},
+    {l:'B',x:'膵炎に輸液は不要（膵の安静が最優先）'},
+    {l:'C',x:'5%ブドウ糖液（低張液）を使用する'},
+    {l:'D',x:'輸液は少量（50〜100 mL/時）に抑える（体液貯留を防ぐため）'}
+   ],
+   fb:'正解はA。鉄則3「超早期の迅速な輸液，躊躇しない」。急性膵炎では炎症によって大量の体液が血管外（第3スペース：腹腔・後腹膜腔）に移動する→相対的な循環血液量減少→膵虚血→壊死の進行。発症後3〜6時間以内の迅速な輸液（乳酸リンゲル液推奨）が膵壊死の進展を抑制するエビデンスがある。目標：尿量0.5 mL/kg/時以上。',
+   fbt:'鉄則3：急性膵炎の治療は超早期の迅速な輸液，躊躇しない（発症後3〜6時間以内に開始）'}
+]},
+
+{id:'c28',ph:2,icon:'🦋',title:'Ch.28 甲状腺',sub:'亢進症と低下症の基本的なワークアップを覚えよう！',diff:1,
+ tlist:['甲状腺機能異常を疑ったらTSH，FT4を評価し，必要に応じてFT3も評価','甲状腺中毒症はTRAb（TSHレセプター抗体），エコー，シンチグラフィーで鑑別を進める','甲状腺機能低下症はTg抗体とTPO抗体で鑑別を進める'],
+ qs:[
+  {tno:'1',tphrase:'甲状腺機能異常を疑ったらTSH，FT4を評価し，必要に応じてFT3も評価',
+   scene:'37歳女性，体重減少・動悸・発汗・いらいら。甲状腺疾患を疑っている。',
+   q:'鉄則1「まずTSH，FT4を評価」。甲状腺機能亢進症のTSH・FT4の組み合わせとして正しいのはどれか？',
+   type:'single',cor:'A',
+   ch:[
+    {l:'A',x:'甲状腺機能亢進症：TSH低値（または測定感度以下）＋FT4高値（または正常上限）→甲状腺ホルモンが過剰→下垂体へのフィードバック→TSH分泌抑制'},
+    {l:'B',x:'甲状腺機能亢進症：TSH高値＋FT4低値'},
+    {l:'C',x:'甲状腺機能低下症：TSH低値＋FT4低値'},
+    {l:'D',x:'TSH単独測定だけで甲状腺疾患を診断できる'}
+   ],
+   fb:'正解はA。甲状腺機能亢進症：TSH低値（↓↓）＋FT4高値（↑）。甲状腺機能低下症：TSH高値（↑↑）＋FT4低値（↓）。TSHは最も鋭敏な指標。なお中枢性甲状腺機能低下症（下垂体疾患）ではTSH低値＋FT4低値（異例）になるため注意。FT3はT3甲状腺中毒症（T4正常でT3だけ上昇）の診断に有用。',
+   fbt:'鉄則1：甲状腺機能異常を疑ったらTSH，FT4を評価（亢進症：TSH↓＋FT4↑，低下症：TSH↑＋FT4↓）'},
+  {tno:'2',tphrase:'甲状腺中毒症はTRAb，エコー，シンチグラフィーで鑑別',
+   scene:'甲状腺機能亢進症と診断。Graves病か無痛性甲状腺炎かを鑑別したい。',
+   q:'鉄則2「甲状腺中毒症はTRAb・エコー・シンチグラフィーで鑑別」。Graves病に特有の所見はどれか？',
+   type:'single',cor:'C',
+   ch:[
+    {l:'A',x:'甲状腺エコーで結節を認める→必ずGraves病'},
+    {l:'B',x:'無痛性甲状腺炎でもTRAbが陽性になる'},
+    {l:'C',x:'Graves病：TRAb（TSHレセプター抗体）陽性＋シンチグラフィーで甲状腺取り込み亢進。無痛性甲状腺炎：TRAb陰性＋シンチで取り込み低下（甲状腺炎による破壊放出）→抗甲状腺薬は無効'},
+    {l:'D',x:'TRAbは無痛性甲状腺炎の特異的マーカー'}
+   ],
+   fb:'正解はC。Graves病vs無痛性甲状腺炎の鑑別が重要（治療が異なる）。Graves病：TRAb陽性（60〜95%）＋シンチ取り込み亢進→抗甲状腺薬（チアマゾール・PTU）が有効。無痛性甲状腺炎：TRAb陰性＋シンチ取り込み低下→破壊性甲状腺炎（自然軽快）→βブロッカーによる対症療法のみ（抗甲状腺薬は無効）。',
+   fbt:'鉄則2：甲状腺中毒症はTRAb・エコー・シンチグラフィーで鑑別（Graves→TRAb陽性＋シンチ取り込み亢進）'}
+]}
+
+];
+
+// ══════════════════════════════════════
+// STATE
+// ══════════════════════════════════════
+const SK='naikat_v3';
+function ls(){try{return JSON.parse(localStorage.getItem(SK)||'{}')}catch(e){return {}}}
+function ss(s){try{localStorage.setItem(SK,JSON.stringify(s))}catch(e){}}
+let app=ls();
+if(!app.done)app.done={};if(!app.wrong)app.wrong=[];if(!app.unsure)app.unsure=[];
+let cur=null,cStep=0,cSel=[],cScore=0,cMax=0,cTab='all';
+
+// ══════════════════════════════════════
+// HOME
+// ══════════════════════════════════════
+function confirmReset(){
+  if(!confirm('⚠️ 演習履歴をすべてリセットしますか？\n\n・完了済みチャプター\n・不正解の復習セット\n・自信なし問題のマーク\n\nすべて削除されます。この操作は元に戻せません。')){return;}
+  app={done:{},wrong:[],unsure:[]};
+  ss(app);
+  // Reset visual state
+  renderHome();
+  // Show confirmation
+  const btn=document.getElementById('reset-btn');
+  if(btn){
+    const orig=btn.innerHTML;
+    btn.innerHTML='✅ リセットしました';
+    btn.style.color='#1D9E75';
+    btn.style.borderColor='#97C459';
+    setTimeout(()=>{btn.innerHTML=orig;btn.style.color='';btn.style.borderColor='';},2000);
+  }
+}
+
+function renderHome(){
+  document.getElementById('sim').style.display='none';
+  document.getElementById('review').style.display='none';
+  document.getElementById('home').style.display='block';
+  document.getElementById('ht').textContent='内科レジデントの鉄則 第4版';
+  document.getElementById('hs').textContent='';
+  document.getElementById('pf').style.width='0%';
+  const done=Object.keys(app.done).length,total=SC.length;
+  document.getElementById('hpn').textContent=done+'/'+total;
+  document.getElementById('hpt').textContent=done===0?'まだ開始していません':done===total?'🎉 全完了！':done+'件完了 — 残り'+(total-done)+'件';
+  const c=125.7;document.getElementById('hr').style.strokeDashoffset=c-(done/total)*c;
+  const ri=dedup([...app.wrong,...app.unsure]);
+  const rb=document.getElementById('rvbanner');
+  if(ri.length>0){rb.style.display='flex';document.getElementById('rvc').textContent=ri.length+'問';}
+  else rb.style.display='none';
+  renderList();
+}
+function switchTab(t){
+  cTab=t;
+  document.querySelectorAll('.tb').forEach((b,i)=>b.classList.toggle('active',['all','p1','p2','p3','done'][i]===t));
+  document.getElementById('slbl').textContent={all:'全シナリオ',p1:'I. 病棟当直編',p2:'II. 入院編',p3:'III. 病棟管理編',done:'完了済み'}[t];
+  renderList();
+}
+function renderList(){
+  const list=document.getElementById('sclist');list.innerHTML='';
+  const filtered=SC.filter(sc=>cTab==='p1'?sc.ph===1:cTab==='p2'?sc.ph===2:cTab==='p3'?sc.ph===3:cTab==='done'?app.done[sc.id]:true);
+  if(!filtered.length){list.innerHTML='<div style="text-align:center;padding:22px;color:var(--muted);font-size:13px">該当するシナリオがありません</div>';return;}
+  let lph=0;
+  filtered.forEach(sc=>{
+    if(cTab==='all'&&sc.ph!==lph){
+      const d=document.createElement('div');d.className='ptsep';
+      d.textContent={1:'I. 病棟当直編',2:'II. 入院編',3:'III. 病棟管理編'}[sc.ph];
+      list.appendChild(d);lph=sc.ph;
+    }
+    const isDone=!!app.done[sc.id],hasRv=app.wrong.some(q=>q.scId===sc.id)||app.unsure.some(q=>q.scId===sc.id);
+    const dl=['','入門','標準','応用'][sc.diff],dc=['','d1','d2','d3'][sc.diff];
+    const btn=document.createElement('button');
+    btn.className='scard'+(isDone?' done':hasRv?' hrv':'');
+    btn.innerHTML=`<div class="sico">${sc.icon}</div>
+      <div class="sbody">
+        <div class="stit">${sc.title}</div>
+        <div class="stess">🔑 ${sc.tlist[0]}</div>
+        <div class="stags">
+          <span class="sbadge ${dc}">${dl}</span>
+          <span class="sbadge">${sc.qs.length}問</span>
+          ${hasRv?'<span class="sbadge" style="background:var(--al);color:var(--amber)">復習あり</span>':''}
+          ${isDone?'<span class="sbadge" style="background:#A0DCDE;color:var(--teal-d)">完了</span>':''}
+        </div>
+      </div>
+      <span class="sarrow">${isDone?'✓':'›'}</span>`;
+    btn.onclick=()=>startSc(sc.id);
+    list.appendChild(btn);
+  });
+}
+
+// ══════════════════════════════════════
+// SIM
+// ══════════════════════════════════════
+function startSc(id){
+  cur=SC.find(s=>s.id===id);
+  cStep=0;cSel=[];cScore=0;cMax=0;
+  document.getElementById('home').style.display='none';
+  document.getElementById('review').style.display='none';
+  document.getElementById('sim').style.display='block';
+  document.getElementById('ht').textContent=cur.title;
+  document.getElementById('hs').textContent='';
+  document.getElementById('pf').style.width='5%';
+  renderIntro();
+}
+
+function renderIntro(){
+  const sc=cur;
+  const main=document.getElementById('sm');main.innerHTML='';
+  const div=document.createElement('div');div.className='sc active';
+  const total=sc.qs.length+1;
+  div.innerHTML=`<div class="sind"><div class="sd cur"></div>${Array(total-1).fill('<div class="sd"></div>').join('')}<span class="slbl">鉄則 / ${total}</span></div>
+    <div class="th"><span class="tn">📖 この章の鉄則</span></div>
+    <div class="tb2">${sc.tlist.map((t,i)=>`<div style="margin-bottom:7px"><strong style="color:var(--teal)">${i+1}.</strong> ${t}</div>`).join('')}</div>
+    <div style="font-size:12px;color:var(--muted);text-align:center;margin-bottom:12px">👆 鉄則を確認してから問題へ進みましょう</div>`;
+  const nb=document.createElement('button');
+  nb.className='nxtbtn';nb.style.display='block';nb.textContent='問題へ進む →';
+  nb.onclick=()=>{cStep++;renderQ(cStep-1);};
+  div.appendChild(nb);
+  main.appendChild(div);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+let mSel=[];
+function renderQ(qi){
+  const sc=cur;
+  if(qi>=sc.qs.length){renderFinal();return;}
+  const q=sc.qs[qi];
+  const main=document.getElementById('sm');main.innerHTML='';
+  const div=document.createElement('div');div.className='sc active';
+  const total=sc.qs.length+1,stepN=qi+2;
+  let dots='<div class="sd done"></div>';
+  for(let i=0;i<total-1;i++)dots+=`<div class="sd ${i<qi?'done':i===qi?'cur':''}"></div>`;
+  div.innerHTML=`<div class="sind">${dots}<span class="slbl">Q${qi+1} / ${total}</span></div>`;
+  // 鉄則バナー
+  div.innerHTML+=`<div class="th"><span class="tn">鉄則${q.tno}</span><span class="tp">${q.tphrase}</span></div><div style="height:2px"></div>`;
+  // 症例
+  if(q.scene)div.innerHTML+=`<div class="cbox"><div class="clbl">⚕ 症例・状況</div><div class="ctxt">${q.scene}</div></div>`;
+  // 問い
+  div.innerHTML+=`<div class="qlead">${q.q}</div>`;
+  const isM=q.type==='multi';
+  if(isM)div.innerHTML+=`<p class="mhint">※正しいものをすべて選択してください</p>`;
+  div.innerHTML+=`<div class="choices" id="ch-${qi}">${q.ch.map(c=>`<button class="cb" data-l="${c.l}" onclick="${isM?'tmul':'tsin'}(this,${qi})"><span class="cl">${c.l}</span><span>${c.x}</span></button>`).join('')}</div>`;
+  if(isM)div.innerHTML+=`<button class="subbtn" id="sub-${qi}" onclick="chkMul(${qi})">回答する</button>`;
+  div.innerHTML+=`<div class="fb" id="fb-${qi}"></div><button class="unsbtn" id="uns-${qi}" onclick="togUns(${qi})">🤔 自信がなかった問題としてマーク</button><button class="nxtbtn" id="nxt-${qi}">${qi===sc.qs.length-1?'結果を見る →':'次の問題 →'}</button>`;
+  div.querySelector('#nxt-'+qi).onclick=()=>{cStep++;renderQ(cStep-1);};
+  main.appendChild(div);
+  const pct=(stepN/total)*90+5;document.getElementById('pf').style.width=pct+'%';
+  mSel=[];
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function tmul(btn,qi){
+  if(btn.disabled)return;
+  const l=btn.dataset.l,i=mSel.indexOf(l);
+  if(i>-1){mSel.splice(i,1);btn.classList.remove('sel');}else{mSel.push(l);btn.classList.add('sel');}
+}
+function tsin(btn,qi){
+  if(btn.disabled)return;
+  const q=cur.qs[qi];
+  document.querySelectorAll(`#ch-${qi} .cb`).forEach(b=>b.disabled=true);
+  const ok=btn.dataset.l===q.cor;
+  btn.className='cb '+(ok?'correct':'wrong');
+  if(!ok)document.querySelectorAll(`#ch-${qi} .cb`).forEach(b=>{if(b.dataset.l===q.cor)b.className='cb reveal';});
+  if(ok)cScore++;cMax++;
+  showFb(qi,ok?'correct':'wrong',q.fb,q.fbt);
+  document.getElementById('nxt-'+qi).style.display='block';
+  document.getElementById('uns-'+qi).style.display='block';
+  if(!ok)addWr(qi,q.tphrase);
+  document.getElementById('hs').textContent=cScore+'/'+cMax;
+}
+function chkMul(qi){
+  const q=cur.qs[qi];const sel=[...mSel];if(!sel.length)return;
+  document.querySelectorAll(`#ch-${qi} .cb`).forEach(b=>b.disabled=true);
+  document.getElementById('sub-'+qi).disabled=true;
+  const cor=q.cor;
+  document.querySelectorAll(`#ch-${qi} .cb`).forEach(b=>{
+    const l=b.dataset.l;
+    if(cor.includes(l)&&sel.includes(l))b.className='cb correct';
+    else if(!cor.includes(l)&&sel.includes(l))b.className='cb wrong';
+    else if(cor.includes(l))b.className='cb reveal';
+    else b.className='cb';
+  });
+  const allOk=cor.every(c=>sel.includes(c))&&sel.every(s=>cor.includes(s));
+  const partial=cor.some(c=>sel.includes(c))&&sel.every(s=>cor.includes(s));
+  const type=allOk?'correct':partial?'partial':'wrong';
+  if(allOk)cScore++;cMax++;
+  showFb(qi,type,q.fb,q.fbt);
+  document.getElementById('nxt-'+qi).style.display='block';
+  document.getElementById('uns-'+qi).style.display='block';
+  if(!allOk)addWr(qi,q.tphrase);
+  document.getElementById('hs').textContent=cScore+'/'+cMax;
+  mSel=[];
+}
+function showFb(idx,type,text,tbt){
+  const fb=document.getElementById('fb-'+idx);
+  fb.className='fb '+type;
+  const lbl={correct:'正解！',partial:'部分正解',wrong:'不正解'}[type];
+  fb.innerHTML=`<span class="fbbadge">${lbl}</span><br>${text}${tbt?`<div class="fbt">${tbt}</div>`:''}`;
+  fb.style.display='block';
+}
+function addWr(qi,tphrase){
+  const key=cur.id+'_'+qi;
+  if(!app.wrong.some(q=>q.key===key)){
+    app.wrong.push({key,scId:cur.id,qi,tphrase:tphrase||'',title:cur.title+'：'+cur.qs[qi].q.slice(0,28)+'…'});
+    ss(app);
+  }
+}
+function togUns(qi){
+  const btn=document.getElementById('uns-'+qi);
+  const key=cur.id+'_'+qi;
+  const ex=app.unsure.findIndex(q=>q.key===key);
+  if(ex>-1){app.unsure.splice(ex,1);btn.classList.remove('active');btn.textContent='🤔 自信がなかった問題としてマーク';}
+  else{app.unsure.push({key,scId:cur.id,qi,tphrase:cur.qs[qi].tphrase||'',title:cur.title+'：'+cur.qs[qi].q.slice(0,28)+'…'});btn.classList.add('active');btn.textContent='✅ 復習セットに追加済み';}
+  ss(app);
+}
+
+// ══════════════════════════════════════
+// FINAL
+// ══════════════════════════════════════
+function renderFinal(){
+  const sc=cur;
+  document.getElementById('pf').style.width='100%';
+  const pct=cMax>0?cScore/cMax:0;
+  const msgs=['もう一度鉄則を声に出して読み直しましょう。繰り返しが大切です。','惜しい！各問いの解説をよく読んで，鉄則の言葉を覚えましょう。','よくできました！もう一息で完璧です。','完璧！この鉄則は現場で即使えます。'];
+  const mi=pct<0.4?0:pct<0.65?1:pct<0.9?2:3;
+  const ci=283.0,off=ci-pct*ci;
+  const main=document.getElementById('sm');main.innerHTML='';
+  const div=document.createElement('div');div.className='sc active';
+  div.innerHTML=`<div class="finwrap">
+    <div class="chbadge"><div class="chlbl">CHAPTER COMPLETE</div><div class="chtxt">${sc.title}</div></div>
+    <div class="sring"><svg viewBox="0 0 100 100"><circle class="strk" cx="50" cy="50" r="45"/><circle class="sfil" id="sf" cx="50" cy="50" r="45" stroke-dasharray="${ci}" stroke-dashoffset="${ci}"/></svg><div class="snum">${cScore}<span class="sden">/${cMax}</span></div></div>
+    <div class="fmsg">${msgs[mi]}</div>
+    <div class="tessoku-review"><div class="tr-lbl">🔑 この章の鉄則（復習）</div>${sc.tlist.map((t,i)=>`<div class="tr-item"><strong>${i+1}.</strong> ${t}</div>`).join('')}</div>
+    <div style="margin-bottom:13px">
+      <p style="font-size:10px;color:var(--hint);margin-bottom:5px;font-family:'IBM Plex Mono',monospace">AI解説（任意）</p>
+      <textarea id="aiq" placeholder="鉄則についてさらに質問してください（例：0.06の法則の計算を教えて。副腎クリーゼの症状は？）"></textarea>
+      <button class="subbtn" onclick="askAI()" id="aib" style="margin-top:0">AIに質問する</button>
+      <div class="ldots" id="ail"><div class="dot"></div><div class="dot"></div><div class="dot"></div><span style="margin-left:4px">生成中...</span></div>
+      <div class="air" id="air"><div style="font-size:10px;font-weight:700;color:var(--hint);margin-bottom:6px;font-family:'IBM Plex Mono',monospace">AI解説</div><div id="ait"></div></div>
+    </div>
+    <div class="abtns">
+      <button class="bp" onclick="complHome()">完了してホームへ戻る</button>
+      <button class="br" onclick="goReview()">📚 復習セットを見る</button>
+      <button class="bs" onclick="startSc('${sc.id}')">もう一度プレイ</button>
+    </div>
+  </div>`;
+  main.appendChild(div);
+  window.scrollTo({top:0,behavior:'smooth'});
+  setTimeout(()=>{const el=document.getElementById('sf');if(el)el.style.strokeDashoffset=off;},300);
+}
+function complHome(){if(!app.done[cur.id]){app.done[cur.id]=true;ss(app);}renderHome();}
+async function askAI(){
+  const q=document.getElementById('aiq').value.trim();if(!q)return;
+  document.getElementById('aib').disabled=true;
+  document.getElementById('ail').classList.add('show');
+  document.getElementById('air').style.display='none';
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:700,
+        system:'あなたは「内科レジデントの鉄則 第4版」（聖路加国際病院チーフレジデント著）の内容をよく知る指導医です。研修医の質問に対して，本書の鉄則の言葉を引用しながら，現場で即使えるように具体的かつ簡潔に答えてください（200〜300字）。薬剤量・計算式・判断基準など数字を含む実践的な情報を優先する。現在の章：'+cur.title,
+        messages:[{role:'user',content:q}]})
+    });
+    const data=await res.json();
+    const text=(data.content||[]).map(i=>i.text||'').join('')||'エラーが発生しました。';
+    document.getElementById('ait').textContent=text;
+    document.getElementById('air').style.display='block';
+  }catch(e){document.getElementById('ait').textContent='API接続エラー。';document.getElementById('air').style.display='block';}
+  document.getElementById('ail').classList.remove('show');document.getElementById('aib').disabled=false;
+}
+
+// ══════════════════════════════════════
+// REVIEW
+// ══════════════════════════════════════
+function dedup(items){const s=new Set();return items.filter(q=>{if(s.has(q.key))return false;s.add(q.key);return true;});}
+
+function goReview(){
+  const items=dedup([...app.wrong,...app.unsure]);
+  document.getElementById('home').style.display='none';
+  document.getElementById('sim').style.display='none';
+  document.getElementById('review').style.display='block';
+  document.getElementById('ht').textContent='復習セット';
+  document.getElementById('hs').textContent=items.length+'問';
+  document.getElementById('pf').style.width='100%';
+  document.getElementById('rvsubt').textContent=items.length+'問の復習問題があります';
+  const main=document.getElementById('rvm');main.innerHTML='';
+  if(!items.length){
+    main.innerHTML=`<div class="emprv"><div class="em">✨</div><p>復習セットに問題がありません。<br>シナリオをプレイして追加しましょう。</p></div><button class="bp" onclick="renderHome()" style="width:100%;margin-top:14px">ホームへ戻る</button>`;
+    return;
+  }
+  const back=document.createElement('button');back.className='bs';back.style.cssText='width:100%;margin-bottom:9px';back.textContent='← ホームへ戻る';back.onclick=renderHome;main.appendChild(back);
+  const clr=document.createElement('button');clr.className='bs';clr.style.cssText='width:100%;margin-bottom:16px;font-size:12px';clr.textContent='🗑 復習セットをすべてクリア';
+  clr.onclick=()=>{if(confirm('すべてクリアしますか？')){app.wrong=[];app.unsure=[];ss(app);goReview();}};main.appendChild(clr);
+  items.forEach((item,i)=>{
+    const sc=SC.find(s=>s.id===item.scId);if(!sc)return;
+    const qi=item.qi??item.stepIdx;const q=sc.qs[qi];if(!q)return;
+    const iW=app.wrong.some(x=>x.key===item.key),iU=app.unsure.some(x=>x.key===item.key);
+    const isM=q.type==='multi';
+    const card=document.createElement('div');card.className='rvc2';card.id='rvc-'+item.key;
+    card.innerHTML=`<div class="rvlbl">Q${i+1} / ${items.length}</div>
+      <div class="rvsc">${sc.icon} ${sc.title}</div>
+      <span class="rvtess">🔑 ${item.tphrase||q.tphrase||''}</span>
+      ${iW?'<span class="rvst wrong">不正解</span>':''} ${iU?'<span class="rvst unsure">自信なし</span>':''}
+      <div class="rvtit">${q.q}</div>
+      <div class="choices" id="rvch-${item.key}">
+        ${q.ch.map(c=>`<button class="cb" data-l="${c.l}" onclick="rvSel(this,'${item.key}','${isM?'m':'s'}')"><span class="cl">${c.l}</span><span>${c.x}</span></button>`).join('')}
+      </div>
+      ${isM?`<button class="subbtn" id="rvsub-${item.key}" onclick="rvChkM('${item.key}')" style="margin-top:9px">回答する</button>`:''}
+      <div class="fb" id="rvfb-${item.key}"></div>
+      <button class="rvclr" onclick="rvRm('${item.key}')">✓ この問題を復習セットから削除する</button>`;
+    if(isM)card._s=[];
+    main.appendChild(card);
+  });
+  const end=document.createElement('button');end.className='bp';end.style.cssText='width:100%;margin-top:16px';end.textContent='ホームへ戻る';end.onclick=renderHome;main.appendChild(end);
+}
+function rvSel(btn,key,t){
+  if(btn.disabled)return;
+  const item=dedup([...app.wrong,...app.unsure]).find(q=>q.key===key);if(!item)return;
+  const sc=SC.find(s=>s.id===item.scId);
+  const qi=item.qi??item.stepIdx;const q=sc.qs[qi];
+  if(t==='m'){
+    const c=document.getElementById('rvc-'+key);if(!c._s)c._s=[];
+    const l=btn.dataset.l,i=c._s.indexOf(l);
+    if(i>-1){c._s.splice(i,1);btn.classList.remove('sel');}else{c._s.push(l);btn.classList.add('sel');}
+  }else{
+    document.querySelectorAll(`#rvch-${key} .cb`).forEach(b=>b.disabled=true);
+    const ok=btn.dataset.l===q.cor;btn.className='cb '+(ok?'correct':'wrong');
+    if(!ok)document.querySelectorAll(`#rvch-${key} .cb`).forEach(b=>{if(b.dataset.l===q.cor)b.className='cb reveal';});
+    const fb=document.getElementById('rvfb-'+key);fb.className='fb '+(ok?'correct':'wrong');
+    fb.innerHTML=`<span class="fbbadge">${ok?'正解！':'不正解'}</span><br>${q.fb}${q.fbt?`<div class="fbt">${q.fbt}</div>`:''}`;
+    fb.style.display='block';if(ok)rvRmS(key);
+  }
+}
+function rvChkM(key){
+  const item=dedup([...app.wrong,...app.unsure]).find(q=>q.key===key);if(!item)return;
+  const sc=SC.find(s=>s.id===item.scId);const qi=item.qi??item.stepIdx;const q=sc.qs[qi];
+  const card=document.getElementById('rvc-'+key);const sel=card._s||[];if(!sel.length)return;
+  document.querySelectorAll(`#rvch-${key} .cb`).forEach(b=>b.disabled=true);
+  document.getElementById('rvsub-'+key).disabled=true;
+  const cor=q.cor;
+  document.querySelectorAll(`#rvch-${key} .cb`).forEach(b=>{
+    const l=b.dataset.l;
+    if(cor.includes(l)&&sel.includes(l))b.className='cb correct';
+    else if(!cor.includes(l)&&sel.includes(l))b.className='cb wrong';
+    else if(cor.includes(l))b.className='cb reveal';else b.className='cb';
+  });
+  const allOk=cor.every(c=>sel.includes(c))&&sel.every(s=>cor.includes(s));
+  const partial=cor.some(c=>sel.includes(c))&&sel.every(s=>cor.includes(s));
+  const type=allOk?'correct':partial?'partial':'wrong';
+  const fb=document.getElementById('rvfb-'+key);fb.className='fb '+type;
+  const lbl={correct:'正解！',partial:'部分正解',wrong:'不正解'}[type];
+  fb.innerHTML=`<span class="fbbadge">${lbl}</span><br>${q.fb}${q.fbt?`<div class="fbt">${q.fbt}</div>`:''}`;
+  fb.style.display='block';if(allOk)rvRmS(key);
+}
+function rvRm(key){rvRmS(key);const c=document.getElementById('rvc-'+key);if(c){c.style.opacity='.4';c.style.pointerEvents='none';}document.getElementById('hs').textContent=dedup([...app.wrong,...app.unsure]).length+'問';}
+function rvRmS(key){app.wrong=app.wrong.filter(q=>q.key!==key);app.unsure=app.unsure.filter(q=>q.key!==key);ss(app);}
+renderHome();
+</script>
+</body>
+</html>
